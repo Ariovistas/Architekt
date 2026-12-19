@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "ruff>=0.6"
+      - run: ruff check src tests scripts
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e '.[dev]'
+      - run: pytest -q
+      - name: Demo, samples and export gate
+        run: |
+          architekt demo --out "$RUNNER_TEMP/demo"
+          architekt validate samples/designs/aws-three-tier.design.json
+          if architekt validate samples/designs/needs-review.design.json; then echo "expected blockers"; exit 1; fi
+          architekt report samples/designs/aws-three-tier.design.json --out "$RUNNER_TEMP/report"
+          architekt verify-bundle "$RUNNER_TEMP/report/report-bundle.zip"
+      - name: Studio smoke test
+        run: |
+          architekt seed --data "$RUNNER_TEMP/data"
+          architekt serve --data "$RUNNER_TEMP/data" --port 8750 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8750/healthz && break; sleep 1; done
+          curl -sf http://127.0.0.1:8750/ | grep -q 'id="root"'
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Built studio matches the committed one
+        run: git diff --stat --exit-code -- ../src/architekt/static || echo "::warning::rebuild changed src/architekt/static; commit the new build"
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: [test, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t architekt:ci .
+      - name: Container starts and answers its health check
+        run: |
+          docker run -d --name arch -p 127.0.0.1:8750:8750 architekt:ci
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8750/healthz && break; sleep 1; done
+          curl -sf http://127.0.0.1:8750/healthz
+          docker logs arch

@@ -1,0 +1,158 @@
+{
+  "id": "azure-app-data",
+  "title": "Azure app and data tiers",
+  "description": "A resource group, a VNet with app and data subnets, and one NSG per tier so the data tier only accepts database traffic from the app subnet.",
+  "provider": "azure",
+  "exportable": true,
+  "graph": {
+    "schema_version": 1,
+    "nodes": [
+      {
+        "id": "47439a7d-90eb-5eef-8c91-825680bd979f",
+        "kind": "azure.resource_group",
+        "name": "rg-shop-prod",
+        "properties": {
+          "region": "northeurope"
+        }
+      },
+      {
+        "id": "962ec4c9-1dbc-5aaa-82aa-53026a771728",
+        "kind": "azure.vnet",
+        "name": "vnet-shop",
+        "properties": {
+          "region": "northeurope",
+          "cidr": "10.60.0.0/16"
+        }
+      },
+      {
+        "id": "3967ccc0-81dd-5b24-b9e2-56cbdd521785",
+        "kind": "azure.subnet",
+        "name": "snet-app",
+        "properties": {
+          "cidr": "10.60.1.0/24"
+        }
+      },
+      {
+        "id": "f979da0d-1fa0-55f1-83ae-55725bb63ceb",
+        "kind": "azure.subnet",
+        "name": "snet-data",
+        "properties": {
+          "cidr": "10.60.2.0/24"
+        }
+      },
+      {
+        "id": "1fa0d228-d2f5-5ff6-979c-7766fbca9fdf",
+        "kind": "azure.nsg",
+        "name": "nsg-app",
+        "properties": {
+          "region": "northeurope",
+          "ingress": [
+            {
+              "source": "10.60.0.0/16",
+              "protocol": "tcp",
+              "port": 443,
+              "description": "HTTPS inside the VNet"
+            }
+          ]
+        }
+      },
+      {
+        "id": "2f7bdeed-d3e8-5385-832d-3592b779bda2",
+        "kind": "azure.nsg",
+        "name": "nsg-data",
+        "properties": {
+          "region": "northeurope",
+          "ingress": [
+            {
+              "source": "10.60.1.0/24",
+              "protocol": "tcp",
+              "port": 1433,
+              "description": "SQL from the app subnet only"
+            }
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "f71d8517-ff23-5441-8c8b-f5bb36047373",
+        "kind": "owns",
+        "source": "47439a7d-90eb-5eef-8c91-825680bd979f",
+        "target": "962ec4c9-1dbc-5aaa-82aa-53026a771728",
+        "properties": {}
+      },
+      {
+        "id": "08aa87f1-fccf-5f0c-9c09-d34446963eff",
+        "kind": "owns",
+        "source": "47439a7d-90eb-5eef-8c91-825680bd979f",
+        "target": "1fa0d228-d2f5-5ff6-979c-7766fbca9fdf",
+        "properties": {}
+      },
+      {
+        "id": "c96b8515-71d1-5ec7-a520-d6fd211e61f0",
+        "kind": "owns",
+        "source": "47439a7d-90eb-5eef-8c91-825680bd979f",
+        "target": "2f7bdeed-d3e8-5385-832d-3592b779bda2",
+        "properties": {}
+      },
+      {
+        "id": "7c59f9bf-b3a5-5207-aa0f-efc9453e2abd",
+        "kind": "contains",
+        "source": "962ec4c9-1dbc-5aaa-82aa-53026a771728",
+        "target": "3967ccc0-81dd-5b24-b9e2-56cbdd521785",
+        "properties": {}
+      },
+      {
+        "id": "d1fdb5f8-62f8-58f0-82a2-3477b2aa3c68",
+        "kind": "contains",
+        "source": "962ec4c9-1dbc-5aaa-82aa-53026a771728",
+        "target": "f979da0d-1fa0-55f1-83ae-55725bb63ceb",
+        "properties": {}
+      },
+      {
+        "id": "8f91f4e8-0abb-5442-8e9c-86616b9bc89e",
+        "kind": "attaches",
+        "source": "1fa0d228-d2f5-5ff6-979c-7766fbca9fdf",
+        "target": "3967ccc0-81dd-5b24-b9e2-56cbdd521785",
+        "properties": {}
+      },
+      {
+        "id": "7a1ce455-fdb6-5dc6-987d-5125514f82ac",
+        "kind": "attaches",
+        "source": "2f7bdeed-d3e8-5385-832d-3592b779bda2",
+        "target": "f979da0d-1fa0-55f1-83ae-55725bb63ceb",
+        "properties": {}
+      }
+    ],
+    "requirements": [],
+    "scenarios": []
+  },
+  "layout": {
+    "positions": {
+      "47439a7d-90eb-5eef-8c91-825680bd979f": {
+        "x": 40,
+        "y": 40
+      },
+      "962ec4c9-1dbc-5aaa-82aa-53026a771728": {
+        "x": 40,
+        "y": 160
+      },
+      "3967ccc0-81dd-5b24-b9e2-56cbdd521785": {
+        "x": 64,
+        "y": 200
+      },
+      "f979da0d-1fa0-55f1-83ae-55725bb63ceb": {
+        "x": 288,
+        "y": 200
+      },
+      "1fa0d228-d2f5-5ff6-979c-7766fbca9fdf": {
+        "x": 560,
+        "y": 160
+      },
+      "2f7bdeed-d3e8-5385-832d-3592b779bda2": {
+        "x": 560,
+        "y": 260
+      }
+    }
+  }
+}

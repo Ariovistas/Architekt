@@ -1,0 +1,308 @@
+{
+  "id": "aws-three-tier",
+  "title": "AWS three-tier network",
+  "description": "Web, app and data subnets in two zones, separate public and private route tables, and security groups that only allow each tier to reach the next one.",
+  "provider": "aws",
+  "exportable": true,
+  "graph": {
+    "schema_version": 1,
+    "nodes": [
+      {
+        "id": "33c31ee4-e9e1-5c2e-a784-e69360d92df6",
+        "kind": "aws.vpc",
+        "name": "shop-vpc",
+        "properties": {
+          "region": "eu-west-1",
+          "cidr": "10.50.0.0/16",
+          "min_zones": 2
+        }
+      },
+      {
+        "id": "f5fe1e2f-bb64-5500-9771-4371dfcc36f8",
+        "kind": "aws.subnet",
+        "name": "web-a",
+        "properties": {
+          "zone": "eu-west-1a",
+          "cidr": "10.50.0.0/24"
+        }
+      },
+      {
+        "id": "fab72ece-6445-5dea-a73c-bd16a6edcf18",
+        "kind": "aws.subnet",
+        "name": "web-b",
+        "properties": {
+          "zone": "eu-west-1b",
+          "cidr": "10.50.1.0/24"
+        }
+      },
+      {
+        "id": "0a36ec68-2fb6-5dad-a5ad-a0145292219c",
+        "kind": "aws.subnet",
+        "name": "app-a",
+        "properties": {
+          "zone": "eu-west-1a",
+          "cidr": "10.50.10.0/24"
+        }
+      },
+      {
+        "id": "9eb34cc6-5103-5404-bd7b-fb2b86e946df",
+        "kind": "aws.subnet",
+        "name": "app-b",
+        "properties": {
+          "zone": "eu-west-1b",
+          "cidr": "10.50.11.0/24"
+        }
+      },
+      {
+        "id": "84bd1097-bc3f-522f-ae21-f73b661b4449",
+        "kind": "aws.subnet",
+        "name": "data-a",
+        "properties": {
+          "zone": "eu-west-1a",
+          "cidr": "10.50.20.0/24"
+        }
+      },
+      {
+        "id": "31a88a5c-e177-508a-b0ad-f383735c1623",
+        "kind": "aws.subnet",
+        "name": "data-b",
+        "properties": {
+          "zone": "eu-west-1b",
+          "cidr": "10.50.21.0/24"
+        }
+      },
+      {
+        "id": "9ec40387-0853-57d2-bb1c-beaa3165efa6",
+        "kind": "aws.route_table",
+        "name": "public-rt",
+        "properties": {}
+      },
+      {
+        "id": "304e7982-7cc9-5d49-9a07-fba186b1da0b",
+        "kind": "aws.route_table",
+        "name": "private-rt",
+        "properties": {}
+      },
+      {
+        "id": "71140f7f-a1fb-5aa7-b739-21d4d2743ab4",
+        "kind": "aws.security_group",
+        "name": "web-sg",
+        "properties": {
+          "ingress": [
+            {
+              "source": "10.50.0.0/16",
+              "protocol": "tcp",
+              "port": 443,
+              "description": "HTTPS from the load balancer range"
+            }
+          ]
+        }
+      },
+      {
+        "id": "85f92391-de89-5210-bb1e-106870c13dfa",
+        "kind": "aws.security_group",
+        "name": "app-sg",
+        "properties": {
+          "ingress": [
+            {
+              "source": "10.50.0.0/23",
+              "protocol": "tcp",
+              "port": 8080,
+              "description": "App port from the web tier"
+            }
+          ]
+        }
+      },
+      {
+        "id": "b6f28076-3084-5009-add5-be358fc52435",
+        "kind": "aws.security_group",
+        "name": "data-sg",
+        "properties": {
+          "ingress": [
+            {
+              "source": "10.50.10.0/23",
+              "protocol": "tcp",
+              "port": 5432,
+              "description": "PostgreSQL from the app tier"
+            }
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "bcd89fdd-205b-5af1-b71d-75446da4a29e",
+        "kind": "contains",
+        "source": "33c31ee4-e9e1-5c2e-a784-e69360d92df6",
+        "target": "f5fe1e2f-bb64-5500-9771-4371dfcc36f8",
+        "properties": {}
+      },
+      {
+        "id": "94ef222c-d186-581e-bc85-a0beb0829c16",
+        "kind": "contains",
+        "source": "33c31ee4-e9e1-5c2e-a784-e69360d92df6",
+        "target": "fab72ece-6445-5dea-a73c-bd16a6edcf18",
+        "properties": {}
+      },
+      {
+        "id": "a9122dee-85b4-545f-b2ce-cc7a80b08489",
+        "kind": "contains",
+        "source": "33c31ee4-e9e1-5c2e-a784-e69360d92df6",
+        "target": "0a36ec68-2fb6-5dad-a5ad-a0145292219c",
+        "properties": {}
+      },
+      {
+        "id": "07e70c18-e31a-5a51-b63e-1a616731e881",
+        "kind": "contains",
+        "source": "33c31ee4-e9e1-5c2e-a784-e69360d92df6",
+        "target": "9eb34cc6-5103-5404-bd7b-fb2b86e946df",
+        "properties": {}
+      },
+      {
+        "id": "013c09f2-118e-5584-9b41-b3dca2cf6eb6",
+        "kind": "contains",
+        "source": "33c31ee4-e9e1-5c2e-a784-e69360d92df6",
+        "target": "84bd1097-bc3f-522f-ae21-f73b661b4449",
+        "properties": {}
+      },
+      {
+        "id": "85dd559e-5a07-5ede-b9e5-7ce00c4980db",
+        "kind": "contains",
+        "source": "33c31ee4-e9e1-5c2e-a784-e69360d92df6",
+        "target": "31a88a5c-e177-508a-b0ad-f383735c1623",
+        "properties": {}
+      },
+      {
+        "id": "036e4924-316d-52f7-b883-71de3cf5d715",
+        "kind": "contains",
+        "source": "33c31ee4-e9e1-5c2e-a784-e69360d92df6",
+        "target": "9ec40387-0853-57d2-bb1c-beaa3165efa6",
+        "properties": {}
+      },
+      {
+        "id": "778cdbe9-1b59-54ce-bb71-263bff198d6c",
+        "kind": "contains",
+        "source": "33c31ee4-e9e1-5c2e-a784-e69360d92df6",
+        "target": "304e7982-7cc9-5d49-9a07-fba186b1da0b",
+        "properties": {}
+      },
+      {
+        "id": "f1932e63-d6d8-5a9b-81d7-8f0af37a66c3",
+        "kind": "contains",
+        "source": "33c31ee4-e9e1-5c2e-a784-e69360d92df6",
+        "target": "71140f7f-a1fb-5aa7-b739-21d4d2743ab4",
+        "properties": {}
+      },
+      {
+        "id": "0588e902-17ab-5f57-8163-beeb642dfe60",
+        "kind": "contains",
+        "source": "33c31ee4-e9e1-5c2e-a784-e69360d92df6",
+        "target": "85f92391-de89-5210-bb1e-106870c13dfa",
+        "properties": {}
+      },
+      {
+        "id": "36b0fdf6-0839-5d56-9e83-3b173504c9b0",
+        "kind": "contains",
+        "source": "33c31ee4-e9e1-5c2e-a784-e69360d92df6",
+        "target": "b6f28076-3084-5009-add5-be358fc52435",
+        "properties": {}
+      },
+      {
+        "id": "a85dca96-a908-5e46-9695-dc209f9f5eda",
+        "kind": "associates",
+        "source": "9ec40387-0853-57d2-bb1c-beaa3165efa6",
+        "target": "f5fe1e2f-bb64-5500-9771-4371dfcc36f8",
+        "properties": {}
+      },
+      {
+        "id": "bbb7a2cd-cb6b-55ec-bdcf-dd479e6b0ac1",
+        "kind": "associates",
+        "source": "9ec40387-0853-57d2-bb1c-beaa3165efa6",
+        "target": "fab72ece-6445-5dea-a73c-bd16a6edcf18",
+        "properties": {}
+      },
+      {
+        "id": "752f3006-62a1-556f-ad4e-9d6f4c56b50a",
+        "kind": "associates",
+        "source": "304e7982-7cc9-5d49-9a07-fba186b1da0b",
+        "target": "0a36ec68-2fb6-5dad-a5ad-a0145292219c",
+        "properties": {}
+      },
+      {
+        "id": "e9c1e38a-c5db-555e-b377-33bb8b8e44eb",
+        "kind": "associates",
+        "source": "304e7982-7cc9-5d49-9a07-fba186b1da0b",
+        "target": "9eb34cc6-5103-5404-bd7b-fb2b86e946df",
+        "properties": {}
+      },
+      {
+        "id": "f2e011b8-d72d-5c52-bf1c-de5e43f5b65f",
+        "kind": "associates",
+        "source": "304e7982-7cc9-5d49-9a07-fba186b1da0b",
+        "target": "84bd1097-bc3f-522f-ae21-f73b661b4449",
+        "properties": {}
+      },
+      {
+        "id": "cefa1b89-6dc0-5190-a24a-7c6ab60c3ba8",
+        "kind": "associates",
+        "source": "304e7982-7cc9-5d49-9a07-fba186b1da0b",
+        "target": "31a88a5c-e177-508a-b0ad-f383735c1623",
+        "properties": {}
+      }
+    ],
+    "requirements": [],
+    "scenarios": []
+  },
+  "layout": {
+    "positions": {
+      "33c31ee4-e9e1-5c2e-a784-e69360d92df6": {
+        "x": 40,
+        "y": 40
+      },
+      "f5fe1e2f-bb64-5500-9771-4371dfcc36f8": {
+        "x": 64,
+        "y": 80
+      },
+      "fab72ece-6445-5dea-a73c-bd16a6edcf18": {
+        "x": 288,
+        "y": 80
+      },
+      "0a36ec68-2fb6-5dad-a5ad-a0145292219c": {
+        "x": 64,
+        "y": 168
+      },
+      "9eb34cc6-5103-5404-bd7b-fb2b86e946df": {
+        "x": 288,
+        "y": 168
+      },
+      "84bd1097-bc3f-522f-ae21-f73b661b4449": {
+        "x": 64,
+        "y": 256
+      },
+      "31a88a5c-e177-508a-b0ad-f383735c1623": {
+        "x": 288,
+        "y": 256
+      },
+      "9ec40387-0853-57d2-bb1c-beaa3165efa6": {
+        "x": 512,
+        "y": 80
+      },
+      "304e7982-7cc9-5d49-9a07-fba186b1da0b": {
+        "x": 512,
+        "y": 168
+      },
+      "71140f7f-a1fb-5aa7-b739-21d4d2743ab4": {
+        "x": 736,
+        "y": 80
+      },
+      "85f92391-de89-5210-bb1e-106870c13dfa": {
+        "x": 736,
+        "y": 168
+      },
+      "b6f28076-3084-5009-add5-be358fc52435": {
+        "x": 736,
+        "y": 256
+      }
+    }
+  }
+}

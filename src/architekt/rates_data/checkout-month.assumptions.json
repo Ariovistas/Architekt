@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "Checkout, steady month",
+  "period": "month",
+  "lines": [
+    {"key": "app-1 compute", "node": "app-1", "category": "compute", "sku": "app.medium", "count": 1, "quantity": "730", "unit": "hour"},
+    {"key": "app-2 compute", "node": "app-2", "category": "compute", "sku": "app.medium", "count": 1, "quantity": "730", "unit": "hour"},
+    {"key": "database", "node": "orders-db", "category": "compute", "sku": "db.medium", "count": 1, "quantity": "730", "unit": "hour"},
+    {"key": "database storage", "node": "orders-db", "category": "storage", "sku": "storage.ssd", "count": 1, "quantity": "0.2", "unit": "TB-month"},
+    {"key": "load balancer", "node": "edge-lb", "category": "fixed", "sku": "lb.standard", "count": 1, "quantity": "730", "unit": "hour"},
+    {"key": "internet egress", "node": "edge-lb", "category": "traffic", "sku": "egress.internet", "count": 1, "quantity": "500", "unit": "GB", "direction": "out"}
+  ]
+}

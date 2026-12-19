@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "provider": "generic",
+  "catalog_version": "2026.12.1",
+  "source_note": "Provider-neutral concept components for drawing and resilience analysis. They never export as deployable code.",
+  "regions": {},
+  "kinds": {
+    "generic.service_group": {
+      "label": "Logical service (concept)",
+      "role": "service",
+      "scope": "regional",
+      "export": null,
+      "properties": {
+        "capacity_units": {
+          "type": "number",
+          "required": false
+        },
+        "region": {
+          "type": "domain",
+          "required": false
+        }
+      },
+      "parents": [],
+      "description": "A logical service made of replicas (k-of-n groups)."
+    },
+    "generic.load_balancer": {
+      "label": "Load balancer (concept)",
+      "role": "service",
+      "scope": "placeable",
+      "export": null,
+      "properties": {
+        "zone": {
+          "type": "domain",
+          "required": false
+        },
+        "capacity_units": {
+          "type": "number",
+          "required": false
+        },
+        "region": {
+          "type": "domain",
+          "required": false
+        }
+      },
+      "parents": [],
+      "description": "Concept load balancer. Use as the reviewed entry point for internet traffic."
+    },
+    "generic.service": {
+      "label": "Service (concept)",
+      "role": "service",
+      "scope": "placeable",
+      "export": null,
+      "properties": {
+        "zone": {
+          "type": "domain",
+          "required": false
+        },
+        "capacity_units": {
+          "type": "number",
+          "required": false
+        },
+        "region": {
+          "type": "domain",
+          "required": false
+        }
+      },
+      "parents": [],
+      "description": "Concept service or replica with an optional zone and capacity."
+    },
+    "generic.database": {
+      "label": "Database (concept)",
+      "role": "service",
+      "scope": "placeable",
+      "export": null,
+      "properties": {
+        "zone": {
+          "type": "domain",
+          "required": false
+        },
+        "capacity_units": {
+          "type": "number",
+          "required": false
+        },
+        "region": {
+          "type": "domain",
+          "required": false
+        }
+      },
+      "parents": [],
+      "description": "Concept database. A single one shared by replicas is a common hidden single point of failure."
+    },
+    "generic.queue": {
+      "label": "Queue (concept)",
+      "role": "service",
+      "scope": "placeable",
+      "export": null,
+      "properties": {
+        "zone": {
+          "type": "domain",
+          "required": false
+        },
+        "capacity_units": {
+          "type": "number",
+          "required": false
+        },
+        "region": {
+          "type": "domain",
+          "required": false
+        }
+      },
+      "parents": [],
+      "description": "Concept queue."
+    },
+    "generic.internet": {
+      "label": "Internet (external actor)",
+      "role": "external",
+      "scope": "global",
+      "export": null,
+      "properties": {},
+      "parents": [],
+      "description": "The public internet as a traffic source. Traffic from it is an external boundary that needs review."
+    }
+  }
+}

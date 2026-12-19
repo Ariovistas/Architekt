@@ -1,0 +1,155 @@
+{
+  "format": "architekt.design/v1",
+  "graph": {
+    "edges": [
+      {
+        "id": "0b407754-5130-4f65-a572-bd60b2617c36",
+        "kind": "owns",
+        "properties": {},
+        "source": "0fab219c-13c2-4b19-abd2-86593085cd81",
+        "target": "ed8c0949-e223-43e1-827a-276e97640769"
+      },
+      {
+        "id": "8454c06d-8203-4bbe-869a-0a6976dccb19",
+        "kind": "owns",
+        "properties": {},
+        "source": "0fab219c-13c2-4b19-abd2-86593085cd81",
+        "target": "6c833f56-71c6-427d-91d9-fb59bdfd6631"
+      },
+      {
+        "id": "96f8ae9d-a786-4047-9d9b-184ce5b03269",
+        "kind": "attaches",
+        "properties": {},
+        "source": "fabdb647-18cd-416b-ae99-a782316ee3e1",
+        "target": "31bf99b8-c036-4495-ace2-15dd4df477f0"
+      },
+      {
+        "id": "97f3747d-8df6-4c88-b997-93fc7e9704df",
+        "kind": "attaches",
+        "properties": {},
+        "source": "6c833f56-71c6-427d-91d9-fb59bdfd6631",
+        "target": "68021cc0-b415-410c-9d35-5679d767e23d"
+      },
+      {
+        "id": "98af3a30-4db4-4b0b-9889-40491ae34b76",
+        "kind": "contains",
+        "properties": {},
+        "source": "ed8c0949-e223-43e1-827a-276e97640769",
+        "target": "31bf99b8-c036-4495-ace2-15dd4df477f0"
+      },
+      {
+        "id": "aa09527c-3f88-4b8b-80eb-875a959ecfa9",
+        "kind": "owns",
+        "properties": {},
+        "source": "0fab219c-13c2-4b19-abd2-86593085cd81",
+        "target": "fabdb647-18cd-416b-ae99-a782316ee3e1"
+      },
+      {
+        "id": "eeec7ce4-a3e3-4870-9e66-5b0eae401a21",
+        "kind": "contains",
+        "properties": {},
+        "source": "ed8c0949-e223-43e1-827a-276e97640769",
+        "target": "68021cc0-b415-410c-9d35-5679d767e23d"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "0fab219c-13c2-4b19-abd2-86593085cd81",
+        "kind": "azure.resource_group",
+        "name": "rg-shop-prod",
+        "properties": {
+          "region": "northeurope"
+        }
+      },
+      {
+        "id": "31bf99b8-c036-4495-ace2-15dd4df477f0",
+        "kind": "azure.subnet",
+        "name": "snet-app",
+        "properties": {
+          "cidr": "10.60.1.0/24"
+        }
+      },
+      {
+        "id": "68021cc0-b415-410c-9d35-5679d767e23d",
+        "kind": "azure.subnet",
+        "name": "snet-data",
+        "properties": {
+          "cidr": "10.60.2.0/24"
+        }
+      },
+      {
+        "id": "6c833f56-71c6-427d-91d9-fb59bdfd6631",
+        "kind": "azure.nsg",
+        "name": "nsg-data",
+        "properties": {
+          "ingress": [
+            {
+              "description": "SQL from the app subnet only",
+              "port": 1433,
+              "protocol": "tcp",
+              "source": "10.60.1.0/24"
+            }
+          ],
+          "region": "northeurope"
+        }
+      },
+      {
+        "id": "ed8c0949-e223-43e1-827a-276e97640769",
+        "kind": "azure.vnet",
+        "name": "vnet-shop",
+        "properties": {
+          "cidr": "10.60.0.0/16",
+          "region": "northeurope"
+        }
+      },
+      {
+        "id": "fabdb647-18cd-416b-ae99-a782316ee3e1",
+        "kind": "azure.nsg",
+        "name": "nsg-app",
+        "properties": {
+          "ingress": [
+            {
+              "description": "HTTPS inside the VNet",
+              "port": 443,
+              "protocol": "tcp",
+              "source": "10.60.0.0/16"
+            }
+          ],
+          "region": "northeurope"
+        }
+      }
+    ],
+    "requirements": [],
+    "scenarios": [],
+    "schema_version": 1
+  },
+  "layout": {
+    "positions": {
+      "0fab219c-13c2-4b19-abd2-86593085cd81": {
+        "x": 40,
+        "y": 40
+      },
+      "31bf99b8-c036-4495-ace2-15dd4df477f0": {
+        "x": 64,
+        "y": 200
+      },
+      "68021cc0-b415-410c-9d35-5679d767e23d": {
+        "x": 288,
+        "y": 200
+      },
+      "6c833f56-71c6-427d-91d9-fb59bdfd6631": {
+        "x": 560,
+        "y": 260
+      },
+      "ed8c0949-e223-43e1-827a-276e97640769": {
+        "x": 40,
+        "y": 160
+      },
+      "fabdb647-18cd-416b-ae99-a782316ee3e1": {
+        "x": 560,
+        "y": 160
+      }
+    }
+  },
+  "title": "Azure app and data tiers"
+}

@@ -1,0 +1,98 @@
+{
+  "format": "architekt.design/v1",
+  "graph": {
+    "edges": [
+      {
+        "id": "40e96085-2025-4cc3-ba44-ed8a73afd4d8",
+        "kind": "contains",
+        "properties": {},
+        "source": "51702425-a99c-46e6-be4f-7bb81c85035e",
+        "target": "808701a9-cce5-48dc-8f01-1b01b4292322"
+      },
+      {
+        "id": "6af7dcf9-35b3-41d0-a0e1-982067cb44a2",
+        "kind": "contains",
+        "properties": {},
+        "source": "51702425-a99c-46e6-be4f-7bb81c85035e",
+        "target": "89b43540-9466-452c-8c6a-1b217c21f4fe"
+      },
+      {
+        "id": "795fb7f6-090b-4337-beba-552b8d203579",
+        "kind": "contains",
+        "properties": {},
+        "source": "51702425-a99c-46e6-be4f-7bb81c85035e",
+        "target": "0c9f39ec-d94a-4ab5-85e7-22260dd8302b"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "0c9f39ec-d94a-4ab5-85e7-22260dd8302b",
+        "kind": "gcp.firewall",
+        "name": "allow-internal",
+        "properties": {
+          "ingress": [
+            {
+              "description": "HTTPS between subnetworks",
+              "port": 443,
+              "protocol": "tcp",
+              "source": "10.40.0.0/16"
+            },
+            {
+              "description": "Ping between subnetworks",
+              "protocol": "icmp",
+              "source": "10.40.0.0/16"
+            }
+          ]
+        }
+      },
+      {
+        "id": "51702425-a99c-46e6-be4f-7bb81c85035e",
+        "kind": "gcp.network",
+        "name": "core-net",
+        "properties": {}
+      },
+      {
+        "id": "808701a9-cce5-48dc-8f01-1b01b4292322",
+        "kind": "gcp.subnetwork",
+        "name": "app-eu",
+        "properties": {
+          "cidr": "10.40.2.0/24",
+          "region": "europe-west1"
+        }
+      },
+      {
+        "id": "89b43540-9466-452c-8c6a-1b217c21f4fe",
+        "kind": "gcp.subnetwork",
+        "name": "app-us",
+        "properties": {
+          "cidr": "10.40.1.0/24",
+          "region": "us-central1"
+        }
+      }
+    ],
+    "requirements": [],
+    "scenarios": [],
+    "schema_version": 1
+  },
+  "layout": {
+    "positions": {
+      "0c9f39ec-d94a-4ab5-85e7-22260dd8302b": {
+        "x": 300,
+        "y": 40
+      },
+      "51702425-a99c-46e6-be4f-7bb81c85035e": {
+        "x": 60,
+        "y": 40
+      },
+      "808701a9-cce5-48dc-8f01-1b01b4292322": {
+        "x": 300,
+        "y": 200
+      },
+      "89b43540-9466-452c-8c6a-1b217c21f4fe": {
+        "x": 60,
+        "y": 200
+      }
+    }
+  },
+  "title": "Google Cloud private network"
+}

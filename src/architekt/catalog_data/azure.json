@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "provider": "azure",
+  "catalog_version": "2026.12.1",
+  "source_note": "Small pinned subset for the beta. Zone support depends on region and SKU in real Azure; these lists are illustrative.",
+  "regions": {
+    "eastus": [
+      "1",
+      "2",
+      "3"
+    ],
+    "westeurope": [
+      "1",
+      "2",
+      "3"
+    ],
+    "centralindia": [
+      "1",
+      "2",
+      "3"
+    ],
+    "northeurope": [
+      "1",
+      "2",
+      "3"
+    ],
+    "westus2": [
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  "kinds": {
+    "azure.resource_group": {
+      "label": "Resource group",
+      "role": "owner",
+      "scope": "regional",
+      "export": "azurerm_resource_group",
+      "properties": {
+        "region": {
+          "type": "region",
+          "required": true
+        }
+      },
+      "parents": [],
+      "owns": [
+        "azure.vnet",
+        "azure.nsg"
+      ],
+      "description": "Deployment ownership boundary. Owns networks and NSGs; it is not a network parent.",
+      "reference": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview"
+    },
+    "azure.vnet": {
+      "label": "Virtual network",
+      "role": "network",
+      "scope": "regional",
+      "address": "space",
+      "export": "azurerm_virtual_network",
+      "properties": {
+        "region": {
+          "type": "region",
+          "required": true
+        },
+        "cidr": {
+          "type": "cidr",
+          "required": true
+        }
+      },
+      "parents": [],
+      "owner_required": true,
+      "prefix_limits": [
+        8,
+        29
+      ],
+      "description": "Regional virtual network with one address space.",
+      "reference": "https://learn.microsoft.com/en-us/azure/networking/design-guide/vnets-subnets"
+    },
+    "azure.subnet": {
+      "label": "Subnet",
+      "role": "subnet",
+      "scope": "regional",
+      "address": "range",
+      "export": "azurerm_subnet",
+      "properties": {
+        "cidr": {
+          "type": "cidr",
+          "required": true
+        }
+      },
+      "parents": [
+        "azure.vnet"
+      ],
+      "parent_required": true,
+      "prefix_limits": [
+        8,
+        29
+      ],
+      "reserved_addresses": 5,
+      "description": "Subnet prefix inside a virtual network. Azure reserves 5 addresses per subnet.",
+      "reference": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq"
+    },
+    "azure.nsg": {
+      "label": "Network security group",
+      "role": "policy",
+      "scope": "regional",
+      "export": "azurerm_network_security_group",
+      "properties": {
+        "region": {
+          "type": "region",
+          "required": true
+        },
+        "ingress": {
+          "type": "ingress_rules",
+          "required": false
+        }
+      },
+      "parents": [],
+      "owner_required": true,
+      "attaches_to": [
+        "azure.subnet"
+      ],
+      "description": "Network security group with bounded private inbound rules, attached to subnets.",
+      "reference": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview"
+    },
+    "azure.vm": {
+      "label": "Virtual machine (concept)",
+      "role": "workload",
+      "scope": "zonal",
+      "export": null,
+      "properties": {
+        "zone": {
+          "type": "zone",
+          "required": false
+        },
+        "capacity_units": {
+          "type": "number",
+          "required": false
+        }
+      },
+      "parents": [
+        "azure.subnet"
+      ],
+      "description": "Virtual machine as a concept: zone, capacity and policy only. Never exported."
+    }
+  }
+}

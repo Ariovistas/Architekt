@@ -1,0 +1,101 @@
+{
+  "id": "gcp-private-network",
+  "title": "Google Cloud private network",
+  "description": "A global custom-mode VPC with subnetworks in two regions and an internal-only firewall rule set.",
+  "provider": "gcp",
+  "exportable": true,
+  "graph": {
+    "schema_version": 1,
+    "nodes": [
+      {
+        "id": "ad959087-b82a-5f95-8223-c258ab615a78",
+        "kind": "gcp.network",
+        "name": "core-net",
+        "properties": {}
+      },
+      {
+        "id": "16a884bb-bf77-5018-95c4-5c40ef2eb09c",
+        "kind": "gcp.subnetwork",
+        "name": "app-us",
+        "properties": {
+          "region": "us-central1",
+          "cidr": "10.40.1.0/24"
+        }
+      },
+      {
+        "id": "3127a00c-fae3-54a2-9751-3dd6a89ee5d0",
+        "kind": "gcp.subnetwork",
+        "name": "app-eu",
+        "properties": {
+          "region": "europe-west1",
+          "cidr": "10.40.2.0/24"
+        }
+      },
+      {
+        "id": "480e4a87-d482-5507-a804-27cbc97d3c58",
+        "kind": "gcp.firewall",
+        "name": "allow-internal",
+        "properties": {
+          "ingress": [
+            {
+              "source": "10.40.0.0/16",
+              "protocol": "tcp",
+              "port": 443,
+              "description": "HTTPS between subnetworks"
+            },
+            {
+              "source": "10.40.0.0/16",
+              "protocol": "icmp",
+              "description": "Ping between subnetworks"
+            }
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "a62bcf6d-49c6-5d5e-ab11-2f05bd11e65b",
+        "kind": "contains",
+        "source": "ad959087-b82a-5f95-8223-c258ab615a78",
+        "target": "16a884bb-bf77-5018-95c4-5c40ef2eb09c",
+        "properties": {}
+      },
+      {
+        "id": "676f8bdb-2ed9-5301-9e9b-233c684950b4",
+        "kind": "contains",
+        "source": "ad959087-b82a-5f95-8223-c258ab615a78",
+        "target": "3127a00c-fae3-54a2-9751-3dd6a89ee5d0",
+        "properties": {}
+      },
+      {
+        "id": "a9ed7cfe-aec1-51bb-87de-5b6085a6ad33",
+        "kind": "contains",
+        "source": "ad959087-b82a-5f95-8223-c258ab615a78",
+        "target": "480e4a87-d482-5507-a804-27cbc97d3c58",
+        "properties": {}
+      }
+    ],
+    "requirements": [],
+    "scenarios": []
+  },
+  "layout": {
+    "positions": {
+      "ad959087-b82a-5f95-8223-c258ab615a78": {
+        "x": 60,
+        "y": 40
+      },
+      "16a884bb-bf77-5018-95c4-5c40ef2eb09c": {
+        "x": 60,
+        "y": 200
+      },
+      "3127a00c-fae3-54a2-9751-3dd6a89ee5d0": {
+        "x": 300,
+        "y": 200
+      },
+      "480e4a87-d482-5507-a804-27cbc97d3c58": {
+        "x": 300,
+        "y": 40
+      }
+    }
+  }
+}

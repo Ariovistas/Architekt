@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 640 340" font-family="system-ui, sans-serif" font-size="12">
+<rect width="640" height="340" fill="#ffffff"/>
+<text x="56" y="16" font-weight="600">Engine time vs design size (median ms, log scale)</text>
+<line x1="56" x2="490" y1="300.0" y2="300.0" stroke="#e5e7eb"/>
+<text x="50" y="304.0" text-anchor="end" fill="#555">0.1</text>
+<line x1="56" x2="490" y1="245.6" y2="245.6" stroke="#e5e7eb"/>
+<text x="50" y="249.6" text-anchor="end" fill="#555">1</text>
+<line x1="56" x2="490" y1="191.2" y2="191.2" stroke="#e5e7eb"/>
+<text x="50" y="195.2" text-anchor="end" fill="#555">10</text>
+<line x1="56" x2="490" y1="136.8" y2="136.8" stroke="#e5e7eb"/>
+<text x="50" y="140.8" text-anchor="end" fill="#555">100</text>
+<line x1="56" x2="490" y1="82.4" y2="82.4" stroke="#e5e7eb"/>
+<text x="50" y="86.4" text-anchor="end" fill="#555">1000</text>
+<line x1="56" x2="490" y1="28.0" y2="28.0" stroke="#e5e7eb"/>
+<text x="50" y="32.0" text-anchor="end" fill="#555">10000</text>
+<text x="56.0" y="316" text-anchor="middle" fill="#555">50</text>
+<text x="104.2" y="316" text-anchor="middle" fill="#555">100</text>
+<text x="200.7" y="316" text-anchor="middle" fill="#555">200</text>
+<text x="297.1" y="316" text-anchor="middle" fill="#555">300</text>
+<text x="393.6" y="316" text-anchor="middle" fill="#555">400</text>
+<text x="490.0" y="316" text-anchor="middle" fill="#555">500</text>
+<text x="273.0" y="334" text-anchor="middle" fill="#555">nodes in the design</text>
+<polyline fill="none" stroke="#1f7a6d" stroke-width="2" points="56.0,227.4 104.2,199.2 200.7,197.8 297.1,187.3 393.6,180.3 490.0,173.5"/>
+<circle cx="56.0" cy="227.4" r="3" fill="#1f7a6d"/>
+<circle cx="104.2" cy="199.2" r="3" fill="#1f7a6d"/>
+<circle cx="200.7" cy="197.8" r="3" fill="#1f7a6d"/>
+<circle cx="297.1" cy="187.3" r="3" fill="#1f7a6d"/>
+<circle cx="393.6" cy="180.3" r="3" fill="#1f7a6d"/>
+<circle cx="490.0" cy="173.5" r="3" fill="#1f7a6d"/>
+<rect x="506" y="39" width="12" height="4" fill="#1f7a6d"/>
+<text x="524" y="45" fill="#222">validate</text>
+<polyline fill="none" stroke="#b3261e" stroke-width="2" points="56.0,189.4 104.2,156.7 200.7,122.3 297.1,101.6 393.6,84.0 490.0,76.5"/>
+<circle cx="56.0" cy="189.4" r="3" fill="#b3261e"/>
+<circle cx="104.2" cy="156.7" r="3" fill="#b3261e"/>
+<circle cx="200.7" cy="122.3" r="3" fill="#b3261e"/>
+<circle cx="297.1" cy="101.6" r="3" fill="#b3261e"/>
+<circle cx="393.6" cy="84.0" r="3" fill="#b3261e"/>
+<circle cx="490.0" cy="76.5" r="3" fill="#b3261e"/>
+<rect x="506" y="59" width="12" height="4" fill="#b3261e"/>
+<text x="524" y="65" fill="#222">failure sweep</text>
+<polyline fill="none" stroke="#3b5bdb" stroke-width="2" points="56.0,287.5 104.2,279.4 200.7,261.1 297.1,249.6 393.6,244.3 490.0,238.6"/>
+<circle cx="56.0" cy="287.5" r="3" fill="#3b5bdb"/>
+<circle cx="104.2" cy="279.4" r="3" fill="#3b5bdb"/>
+<circle cx="200.7" cy="261.1" r="3" fill="#3b5bdb"/>
+<circle cx="297.1" cy="249.6" r="3" fill="#3b5bdb"/>
+<circle cx="393.6" cy="244.3" r="3" fill="#3b5bdb"/>
+<circle cx="490.0" cy="238.6" r="3" fill="#3b5bdb"/>
+<rect x="506" y="79" width="12" height="4" fill="#3b5bdb"/>
+<text x="524" y="85" fill="#222">auto layout</text>
+<polyline fill="none" stroke="#a86b00" stroke-width="2" points="56.0,227.0 104.2,214.5 200.7,198.1 297.1,187.5 393.6,180.8 490.0,172.8"/>
+<circle cx="56.0" cy="227.0" r="3" fill="#a86b00"/>
+<circle cx="104.2" cy="214.5" r="3" fill="#a86b00"/>
+<circle cx="200.7" cy="198.1" r="3" fill="#a86b00"/>
+<circle cx="297.1" cy="187.5" r="3" fill="#a86b00"/>
+<circle cx="393.6" cy="180.8" r="3" fill="#a86b00"/>
+<circle cx="490.0" cy="172.8" r="3" fill="#a86b00"/>
+<rect x="506" y="99" width="12" height="4" fill="#a86b00"/>
+<text x="524" y="105" fill="#222">compile .tf.json</text>
+</svg>

@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "provider": "aws",
+  "catalog_version": "2026.12.1",
+  "source_note": "Small pinned subset for the beta. Region and zone lists are illustrative, not a statement of current service availability.",
+  "regions": {
+    "us-east-1": [
+      "us-east-1a",
+      "us-east-1b",
+      "us-east-1c"
+    ],
+    "eu-west-1": [
+      "eu-west-1a",
+      "eu-west-1b",
+      "eu-west-1c"
+    ],
+    "ap-south-1": [
+      "ap-south-1a",
+      "ap-south-1b",
+      "ap-south-1c"
+    ],
+    "us-west-2": [
+      "us-west-2a",
+      "us-west-2b",
+      "us-west-2c"
+    ],
+    "eu-central-1": [
+      "eu-central-1a",
+      "eu-central-1b",
+      "eu-central-1c"
+    ]
+  },
+  "kinds": {
+    "aws.vpc": {
+      "label": "VPC",
+      "role": "network",
+      "scope": "regional",
+      "address": "space",
+      "export": "aws_vpc",
+      "properties": {
+        "region": {
+          "type": "region",
+          "required": true
+        },
+        "cidr": {
+          "type": "cidr",
+          "required": true
+        },
+        "min_zones": {
+          "type": "number",
+          "required": false
+        }
+      },
+      "parents": [],
+      "prefix_limits": [
+        16,
+        28
+      ],
+      "description": "Regional virtual network with one IPv4 address space.",
+      "reference": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
+    },
+    "aws.subnet": {
+      "label": "Subnet",
+      "role": "subnet",
+      "scope": "zonal",
+      "address": "range",
+      "export": "aws_subnet",
+      "properties": {
+        "zone": {
+          "type": "zone",
+          "required": true
+        },
+        "cidr": {
+          "type": "cidr",
+          "required": true
+        }
+      },
+      "parents": [
+        "aws.vpc"
+      ],
+      "parent_required": true,
+      "prefix_limits": [
+        16,
+        28
+      ],
+      "reserved_addresses": 5,
+      "description": "Zonal IPv4 range inside a VPC. AWS reserves 5 addresses per subnet.",
+      "reference": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"
+    },
+    "aws.route_table": {
+      "label": "Route table",
+      "role": "route_table",
+      "scope": "regional",
+      "export": "aws_route_table",
+      "properties": {},
+      "parents": [
+        "aws.vpc"
+      ],
+      "parent_required": true,
+      "associates_with": [
+        "aws.subnet"
+      ],
+      "description": "Route table. Explicit subnet associations only; routes themselves are not simulated.",
+      "reference": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-route-tables.html"
+    },
+    "aws.security_group": {
+      "label": "Security group",
+      "role": "policy",
+      "scope": "regional",
+      "export": "aws_security_group",
+      "properties": {
+        "ingress": {
+          "type": "ingress_rules",
+          "required": false
+        }
+      },
+      "parents": [
+        "aws.vpc"
+      ],
+      "parent_required": true,
+      "attaches_to": [
+        "aws.vm"
+      ],
+      "description": "Security group with bounded private ingress rules. Attaches to instances.",
+      "reference": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+    },
+    "aws.vm": {
+      "label": "EC2 instance (concept)",
+      "role": "workload",
+      "scope": "zonal",
+      "export": null,
+      "properties": {
+        "zone": {
+          "type": "zone",
+          "required": false
+        },
+        "capacity_units": {
+          "type": "number",
+          "required": false
+        }
+      },
+      "parents": [
+        "aws.subnet"
+      ],
+      "description": "EC2 instance as a concept: placement, capacity and policy only. Never exported."
+    },
+    "aws.storage": {
+      "label": "Storage (concept)",
+      "role": "workload",
+      "scope": "regional",
+      "export": null,
+      "properties": {
+        "capacity_units": {
+          "type": "number",
+          "required": false
+        }
+      },
+      "parents": [],
+      "description": "Storage as a concept for scenarios and cost. Never exported."
+    }
+  }
+}

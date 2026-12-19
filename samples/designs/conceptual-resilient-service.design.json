@@ -1,0 +1,304 @@
+{
+  "format": "architekt.design/v1",
+  "graph": {
+    "edges": [
+      {
+        "id": "1cb78ac5-5f43-4d8f-9bb0-3776321bfcf4",
+        "kind": "traffic",
+        "properties": {},
+        "source": "3c822739-13d2-4877-8de1-c85e0a60e9b5",
+        "target": "fbc16891-9d5c-4df5-940d-20a11799fd60"
+      },
+      {
+        "id": "1e3fca37-20bd-4265-8169-b2c3a99083a2",
+        "kind": "traffic",
+        "properties": {},
+        "source": "3c822739-13d2-4877-8de1-c85e0a60e9b5",
+        "target": "7544b161-f63c-49d4-b759-6a20e2187255"
+      },
+      {
+        "id": "2850a3e5-cc82-4555-ac25-7ea83c94378d",
+        "kind": "traffic",
+        "properties": {},
+        "source": "dd1ae975-fd65-4675-81c8-a12c82b1b7ad",
+        "target": "7544b161-f63c-49d4-b759-6a20e2187255"
+      },
+      {
+        "id": "29b57732-3440-4b7d-9ba6-50329d26961f",
+        "kind": "traffic",
+        "properties": {},
+        "source": "ce4bf6de-f525-4212-b8fe-4b9a5ea7ae94",
+        "target": "0216e00f-c74c-482b-9d48-d2893b49e6c2"
+      },
+      {
+        "id": "37a1f3a7-8cb2-4720-b5e2-da14c76b0eac",
+        "kind": "traffic",
+        "properties": {},
+        "source": "7544b161-f63c-49d4-b759-6a20e2187255",
+        "target": "0216e00f-c74c-482b-9d48-d2893b49e6c2"
+      },
+      {
+        "id": "450d287b-40b5-4f30-bc06-90fe271905a2",
+        "kind": "traffic",
+        "properties": {},
+        "source": "ce4bf6de-f525-4212-b8fe-4b9a5ea7ae94",
+        "target": "43a2c80a-b286-4f44-9219-c70fc31876b9"
+      },
+      {
+        "id": "55b3313b-9a70-43dd-88fe-3b99ce6aaab4",
+        "kind": "traffic",
+        "properties": {},
+        "source": "3c822739-13d2-4877-8de1-c85e0a60e9b5",
+        "target": "ce4bf6de-f525-4212-b8fe-4b9a5ea7ae94"
+      },
+      {
+        "id": "56b044c2-db64-4b03-8729-6b67bb5d558a",
+        "kind": "traffic",
+        "properties": {},
+        "source": "fbc16891-9d5c-4df5-940d-20a11799fd60",
+        "target": "43a2c80a-b286-4f44-9219-c70fc31876b9"
+      },
+      {
+        "id": "5f6f1c97-4ef5-4258-aa9d-aebfa43f6ece",
+        "kind": "traffic",
+        "properties": {},
+        "source": "dd1ae975-fd65-4675-81c8-a12c82b1b7ad",
+        "target": "ce4bf6de-f525-4212-b8fe-4b9a5ea7ae94"
+      },
+      {
+        "id": "9a0fb730-5338-4a70-8477-e785ff71d059",
+        "kind": "traffic",
+        "properties": {
+          "port": 443,
+          "protocol": "tcp"
+        },
+        "source": "2e5062ce-cfe1-449b-91ce-24d370f7d986",
+        "target": "dd1ae975-fd65-4675-81c8-a12c82b1b7ad"
+      },
+      {
+        "id": "a2072a6d-a52b-4efc-93d5-8f031ffb5aa3",
+        "kind": "traffic",
+        "properties": {
+          "port": 443,
+          "protocol": "tcp"
+        },
+        "source": "2e5062ce-cfe1-449b-91ce-24d370f7d986",
+        "target": "3c822739-13d2-4877-8de1-c85e0a60e9b5"
+      },
+      {
+        "id": "a2d8d942-15e2-4de6-baea-9cb6316a4bdf",
+        "kind": "traffic",
+        "properties": {},
+        "source": "7544b161-f63c-49d4-b759-6a20e2187255",
+        "target": "43a2c80a-b286-4f44-9219-c70fc31876b9"
+      },
+      {
+        "id": "dd27b069-dee3-459c-a1bb-05eba7ddf469",
+        "kind": "traffic",
+        "properties": {},
+        "source": "dd1ae975-fd65-4675-81c8-a12c82b1b7ad",
+        "target": "fbc16891-9d5c-4df5-940d-20a11799fd60"
+      },
+      {
+        "id": "e81470b4-9635-4bbb-9cc6-a2edb0cae892",
+        "kind": "traffic",
+        "properties": {},
+        "source": "fbc16891-9d5c-4df5-940d-20a11799fd60",
+        "target": "0216e00f-c74c-482b-9d48-d2893b49e6c2"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "0216e00f-c74c-482b-9d48-d2893b49e6c2",
+        "kind": "generic.database",
+        "name": "orders-db-a",
+        "properties": {
+          "zone": "us-east-1a"
+        }
+      },
+      {
+        "id": "2e5062ce-cfe1-449b-91ce-24d370f7d986",
+        "kind": "generic.internet",
+        "name": "internet",
+        "properties": {}
+      },
+      {
+        "id": "3c822739-13d2-4877-8de1-c85e0a60e9b5",
+        "kind": "generic.load_balancer",
+        "name": "edge-lb-a",
+        "properties": {
+          "zone": "us-east-1a"
+        }
+      },
+      {
+        "id": "43a2c80a-b286-4f44-9219-c70fc31876b9",
+        "kind": "generic.database",
+        "name": "orders-db-b",
+        "properties": {
+          "zone": "us-east-1b"
+        }
+      },
+      {
+        "id": "7544b161-f63c-49d4-b759-6a20e2187255",
+        "kind": "generic.service",
+        "name": "app-1",
+        "properties": {
+          "capacity_units": 50,
+          "zone": "us-east-1a"
+        }
+      },
+      {
+        "id": "ce4bf6de-f525-4212-b8fe-4b9a5ea7ae94",
+        "kind": "generic.service",
+        "name": "app-3",
+        "properties": {
+          "capacity_units": 50,
+          "zone": "us-east-1c"
+        }
+      },
+      {
+        "id": "dd1ae975-fd65-4675-81c8-a12c82b1b7ad",
+        "kind": "generic.load_balancer",
+        "name": "edge-lb-b",
+        "properties": {
+          "zone": "us-east-1b"
+        }
+      },
+      {
+        "id": "f33f9862-d1d3-4196-87cc-cf11f0156921",
+        "kind": "generic.service_group",
+        "name": "checkout",
+        "properties": {
+          "region": "us-east-1"
+        }
+      },
+      {
+        "id": "fbc16891-9d5c-4df5-940d-20a11799fd60",
+        "kind": "generic.service",
+        "name": "app-2",
+        "properties": {
+          "capacity_units": 50,
+          "zone": "us-east-1b"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "id": "05f609a6-f5ae-4364-bbd8-35ea6347d830",
+        "k": 1,
+        "members": [
+          "3c822739-13d2-4877-8de1-c85e0a60e9b5",
+          "dd1ae975-fd65-4675-81c8-a12c82b1b7ad"
+        ],
+        "node": "f33f9862-d1d3-4196-87cc-cf11f0156921"
+      },
+      {
+        "id": "13a26d1e-09d6-49bd-a646-d6f8d83b0cfb",
+        "k": 1,
+        "members": [
+          "0216e00f-c74c-482b-9d48-d2893b49e6c2",
+          "43a2c80a-b286-4f44-9219-c70fc31876b9"
+        ],
+        "node": "ce4bf6de-f525-4212-b8fe-4b9a5ea7ae94"
+      },
+      {
+        "id": "522b4a5d-70a9-4704-b305-f2add9998f42",
+        "k": 1,
+        "members": [
+          "0216e00f-c74c-482b-9d48-d2893b49e6c2",
+          "43a2c80a-b286-4f44-9219-c70fc31876b9"
+        ],
+        "node": "fbc16891-9d5c-4df5-940d-20a11799fd60"
+      },
+      {
+        "id": "8b771704-6ca1-4c54-9f11-42f8af6b2571",
+        "k": 1,
+        "members": [
+          "0216e00f-c74c-482b-9d48-d2893b49e6c2",
+          "43a2c80a-b286-4f44-9219-c70fc31876b9"
+        ],
+        "node": "7544b161-f63c-49d4-b759-6a20e2187255"
+      },
+      {
+        "capacity_needed": 80,
+        "id": "ab9e6829-67ad-4664-a56e-250b27d6c8b7",
+        "k": 2,
+        "members": [
+          "7544b161-f63c-49d4-b759-6a20e2187255",
+          "fbc16891-9d5c-4df5-940d-20a11799fd60",
+          "ce4bf6de-f525-4212-b8fe-4b9a5ea7ae94"
+        ],
+        "node": "f33f9862-d1d3-4196-87cc-cf11f0156921",
+        "routing": "load_balanced"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "5495ff40-4cc3-4438-8f8b-3db36cc2c001",
+        "name": "Lose zone us-east-1a",
+        "removed_domains": [
+          "us-east-1a"
+        ],
+        "removed_nodes": []
+      },
+      {
+        "id": "aca0a5a7-682c-4827-ae28-93013b895c36",
+        "name": "Lose the primary database",
+        "removed_domains": [],
+        "removed_nodes": [
+          "0216e00f-c74c-482b-9d48-d2893b49e6c2"
+        ]
+      },
+      {
+        "id": "c474d0df-6d49-4967-9765-8fdea52ecd1f",
+        "name": "Lose zone us-east-1b",
+        "removed_domains": [
+          "us-east-1b"
+        ],
+        "removed_nodes": []
+      }
+    ],
+    "schema_version": 1
+  },
+  "layout": {
+    "positions": {
+      "0216e00f-c74c-482b-9d48-d2893b49e6c2": {
+        "x": 240,
+        "y": 440
+      },
+      "2e5062ce-cfe1-449b-91ce-24d370f7d986": {
+        "x": 380,
+        "y": 0
+      },
+      "3c822739-13d2-4877-8de1-c85e0a60e9b5": {
+        "x": 240,
+        "y": 200
+      },
+      "43a2c80a-b286-4f44-9219-c70fc31876b9": {
+        "x": 520,
+        "y": 440
+      },
+      "7544b161-f63c-49d4-b759-6a20e2187255": {
+        "x": 100,
+        "y": 320
+      },
+      "ce4bf6de-f525-4212-b8fe-4b9a5ea7ae94": {
+        "x": 660,
+        "y": 320
+      },
+      "dd1ae975-fd65-4675-81c8-a12c82b1b7ad": {
+        "x": 520,
+        "y": 200
+      },
+      "f33f9862-d1d3-4196-87cc-cf11f0156921": {
+        "x": 380,
+        "y": 100
+      },
+      "fbc16891-9d5c-4df5-940d-20a11799fd60": {
+        "x": 380,
+        "y": 320
+      }
+    }
+  },
+  "title": "Resilient service (concept)"
+}

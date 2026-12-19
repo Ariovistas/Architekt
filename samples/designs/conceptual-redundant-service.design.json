@@ -1,0 +1,156 @@
+{
+  "format": "architekt.design/v1",
+  "graph": {
+    "edges": [
+      {
+        "id": "02a0221f-9e5e-4970-b5d8-4b5441343191",
+        "kind": "traffic",
+        "properties": {},
+        "source": "5da5779f-b800-445d-be03-01eb6fb0886b",
+        "target": "16feb08c-ef39-4ab7-9b07-1ef2dc33c809"
+      },
+      {
+        "id": "4f1ed480-9bb9-44fe-884a-da9634f7ea6f",
+        "kind": "traffic",
+        "properties": {},
+        "source": "060ed6b7-e155-47b8-8a95-00b4eef4897c",
+        "target": "5da5779f-b800-445d-be03-01eb6fb0886b"
+      },
+      {
+        "id": "78a13168-c057-489f-aca1-0556e057ba8b",
+        "kind": "traffic",
+        "properties": {},
+        "source": "060ed6b7-e155-47b8-8a95-00b4eef4897c",
+        "target": "1df04574-2269-435d-9fd0-37523c2c66a4"
+      },
+      {
+        "id": "fe8f5151-a92c-47e4-aa98-16078a0168ff",
+        "kind": "traffic",
+        "properties": {},
+        "source": "1df04574-2269-435d-9fd0-37523c2c66a4",
+        "target": "16feb08c-ef39-4ab7-9b07-1ef2dc33c809"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "060ed6b7-e155-47b8-8a95-00b4eef4897c",
+        "kind": "generic.load_balancer",
+        "name": "edge-lb",
+        "properties": {}
+      },
+      {
+        "id": "16feb08c-ef39-4ab7-9b07-1ef2dc33c809",
+        "kind": "generic.database",
+        "name": "orders-db",
+        "properties": {
+          "zone": "us-east-1a"
+        }
+      },
+      {
+        "id": "1df04574-2269-435d-9fd0-37523c2c66a4",
+        "kind": "generic.service",
+        "name": "app-2",
+        "properties": {
+          "capacity_units": 50,
+          "zone": "us-east-1b"
+        }
+      },
+      {
+        "id": "5da5779f-b800-445d-be03-01eb6fb0886b",
+        "kind": "generic.service",
+        "name": "app-1",
+        "properties": {
+          "capacity_units": 50,
+          "zone": "us-east-1a"
+        }
+      },
+      {
+        "id": "d9be9c41-1c53-4f84-b61b-3793eb34d619",
+        "kind": "generic.service_group",
+        "name": "checkout",
+        "properties": {}
+      }
+    ],
+    "requirements": [
+      {
+        "id": "14235104-890f-4b8b-8c9a-f16dccd5572c",
+        "k": 1,
+        "members": [
+          "16feb08c-ef39-4ab7-9b07-1ef2dc33c809"
+        ],
+        "node": "1df04574-2269-435d-9fd0-37523c2c66a4"
+      },
+      {
+        "id": "804566de-5b63-4b7e-b5b0-92b7cbbc8b06",
+        "k": 1,
+        "members": [
+          "060ed6b7-e155-47b8-8a95-00b4eef4897c"
+        ],
+        "node": "d9be9c41-1c53-4f84-b61b-3793eb34d619"
+      },
+      {
+        "capacity_needed": 80,
+        "id": "98694097-37ff-464c-b4c3-08dfc6b10102",
+        "k": 1,
+        "members": [
+          "5da5779f-b800-445d-be03-01eb6fb0886b",
+          "1df04574-2269-435d-9fd0-37523c2c66a4"
+        ],
+        "node": "d9be9c41-1c53-4f84-b61b-3793eb34d619",
+        "routing": "load_balanced"
+      },
+      {
+        "id": "9e08886c-4610-47bd-9f43-12822129f8ed",
+        "k": 1,
+        "members": [
+          "16feb08c-ef39-4ab7-9b07-1ef2dc33c809"
+        ],
+        "node": "5da5779f-b800-445d-be03-01eb6fb0886b"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "485a85e8-494a-4583-b801-0aff0a85ffb5",
+        "name": "Lose zone us-east-1b",
+        "removed_domains": [
+          "us-east-1b"
+        ],
+        "removed_nodes": []
+      },
+      {
+        "id": "a0bd1823-6148-4d93-8211-1a3db492ddcf",
+        "name": "Lose zone us-east-1a",
+        "removed_domains": [
+          "us-east-1a"
+        ],
+        "removed_nodes": []
+      }
+    ],
+    "schema_version": 1
+  },
+  "layout": {
+    "positions": {
+      "060ed6b7-e155-47b8-8a95-00b4eef4897c": {
+        "x": 300,
+        "y": 140
+      },
+      "16feb08c-ef39-4ab7-9b07-1ef2dc33c809": {
+        "x": 300,
+        "y": 420
+      },
+      "1df04574-2269-435d-9fd0-37523c2c66a4": {
+        "x": 440,
+        "y": 280
+      },
+      "5da5779f-b800-445d-be03-01eb6fb0886b": {
+        "x": 160,
+        "y": 280
+      },
+      "d9be9c41-1c53-4f84-b61b-3793eb34d619": {
+        "x": 300,
+        "y": 20
+      }
+    }
+  },
+  "title": "Redundant service (concept)"
+}

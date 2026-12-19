@@ -1,0 +1,159 @@
+{
+  "id": "conceptual-redundant-service",
+  "title": "Redundant service (concept)",
+  "description": "Two app replicas in different zones behind a load balancer, both using one database in zone A. Shows why redundancy needs independent dependencies. Concept only: not exportable as code.",
+  "provider": "generic",
+  "exportable": false,
+  "graph": {
+    "schema_version": 1,
+    "nodes": [
+      {
+        "id": "a3da95a0-d0b3-5e34-8cd4-ad8d5167adaa",
+        "kind": "generic.service_group",
+        "name": "checkout",
+        "properties": {}
+      },
+      {
+        "id": "50a3933f-7b0d-5246-baf9-76c0e4cc4472",
+        "kind": "generic.load_balancer",
+        "name": "edge-lb",
+        "properties": {}
+      },
+      {
+        "id": "3df01020-0bfb-5d62-9e5a-83fcde36fde6",
+        "kind": "generic.service",
+        "name": "app-1",
+        "properties": {
+          "zone": "us-east-1a",
+          "capacity_units": 50
+        }
+      },
+      {
+        "id": "2a5e675c-3f36-5783-9a0d-1f2215d5b306",
+        "kind": "generic.service",
+        "name": "app-2",
+        "properties": {
+          "zone": "us-east-1b",
+          "capacity_units": 50
+        }
+      },
+      {
+        "id": "b72e31ee-6759-5ad0-b190-75fe2357a289",
+        "kind": "generic.database",
+        "name": "orders-db",
+        "properties": {
+          "zone": "us-east-1a"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "628771d6-8af3-59e9-b0f1-820b59a6afe8",
+        "kind": "traffic",
+        "source": "50a3933f-7b0d-5246-baf9-76c0e4cc4472",
+        "target": "3df01020-0bfb-5d62-9e5a-83fcde36fde6",
+        "properties": {}
+      },
+      {
+        "id": "4ed63116-d7a6-55ba-8dcb-07b2007fd7d8",
+        "kind": "traffic",
+        "source": "50a3933f-7b0d-5246-baf9-76c0e4cc4472",
+        "target": "2a5e675c-3f36-5783-9a0d-1f2215d5b306",
+        "properties": {}
+      },
+      {
+        "id": "3c08fd3b-e815-5ba2-8eb6-92d747de657b",
+        "kind": "traffic",
+        "source": "3df01020-0bfb-5d62-9e5a-83fcde36fde6",
+        "target": "b72e31ee-6759-5ad0-b190-75fe2357a289",
+        "properties": {}
+      },
+      {
+        "id": "c504e4d7-1ce1-586f-9da2-baa6e7d1b6ca",
+        "kind": "traffic",
+        "source": "2a5e675c-3f36-5783-9a0d-1f2215d5b306",
+        "target": "b72e31ee-6759-5ad0-b190-75fe2357a289",
+        "properties": {}
+      }
+    ],
+    "requirements": [
+      {
+        "id": "1c869d2f-4852-51c9-b908-79a844fb8be3",
+        "node": "a3da95a0-d0b3-5e34-8cd4-ad8d5167adaa",
+        "members": [
+          "50a3933f-7b0d-5246-baf9-76c0e4cc4472"
+        ],
+        "k": 1
+      },
+      {
+        "id": "2e9398ad-8f6e-5bdd-bf48-947187852043",
+        "node": "a3da95a0-d0b3-5e34-8cd4-ad8d5167adaa",
+        "members": [
+          "3df01020-0bfb-5d62-9e5a-83fcde36fde6",
+          "2a5e675c-3f36-5783-9a0d-1f2215d5b306"
+        ],
+        "k": 1,
+        "capacity_needed": 80,
+        "routing": "load_balanced"
+      },
+      {
+        "id": "619f0b64-58f2-55d9-b9db-a42cafde4559",
+        "node": "3df01020-0bfb-5d62-9e5a-83fcde36fde6",
+        "members": [
+          "b72e31ee-6759-5ad0-b190-75fe2357a289"
+        ],
+        "k": 1
+      },
+      {
+        "id": "2b364a02-1dfb-5920-88eb-2244faf5cb76",
+        "node": "2a5e675c-3f36-5783-9a0d-1f2215d5b306",
+        "members": [
+          "b72e31ee-6759-5ad0-b190-75fe2357a289"
+        ],
+        "k": 1
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "6dce347b-b4d0-542e-a25d-63ae699ae40a",
+        "name": "Lose zone us-east-1a",
+        "removed_domains": [
+          "us-east-1a"
+        ],
+        "removed_nodes": []
+      },
+      {
+        "id": "ffbd06b0-ec18-5b83-84be-34b75e6481fe",
+        "name": "Lose zone us-east-1b",
+        "removed_domains": [
+          "us-east-1b"
+        ],
+        "removed_nodes": []
+      }
+    ]
+  },
+  "layout": {
+    "positions": {
+      "a3da95a0-d0b3-5e34-8cd4-ad8d5167adaa": {
+        "x": 300,
+        "y": 20
+      },
+      "50a3933f-7b0d-5246-baf9-76c0e4cc4472": {
+        "x": 300,
+        "y": 140
+      },
+      "3df01020-0bfb-5d62-9e5a-83fcde36fde6": {
+        "x": 160,
+        "y": 280
+      },
+      "2a5e675c-3f36-5783-9a0d-1f2215d5b306": {
+        "x": 440,
+        "y": 280
+      },
+      "b72e31ee-6759-5ad0-b190-75fe2357a289": {
+        "x": 300,
+        "y": 420
+      }
+    }
+  }
+}

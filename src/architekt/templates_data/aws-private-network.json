@@ -1,0 +1,131 @@
+{
+  "id": "aws-private-network",
+  "title": "AWS private network",
+  "description": "A VPC with two private subnets in different zones, a route table and an HTTPS-only security group.",
+  "provider": "aws",
+  "exportable": true,
+  "graph": {
+    "schema_version": 1,
+    "nodes": [
+      {
+        "id": "1906d0bb-776e-506a-bd13-6466ef93a779",
+        "kind": "aws.vpc",
+        "name": "core-vpc",
+        "properties": {
+          "region": "us-east-1",
+          "cidr": "10.20.0.0/16",
+          "min_zones": 2
+        }
+      },
+      {
+        "id": "3dbe8c21-3d5b-587a-92bb-15b516000381",
+        "kind": "aws.subnet",
+        "name": "app-a",
+        "properties": {
+          "zone": "us-east-1a",
+          "cidr": "10.20.1.0/24"
+        }
+      },
+      {
+        "id": "cd336809-34f7-5663-a0d0-404394b6961e",
+        "kind": "aws.subnet",
+        "name": "app-b",
+        "properties": {
+          "zone": "us-east-1b",
+          "cidr": "10.20.2.0/24"
+        }
+      },
+      {
+        "id": "d5dfddc4-47bb-55ee-905d-5e69d7f4c959",
+        "kind": "aws.route_table",
+        "name": "private-rt",
+        "properties": {}
+      },
+      {
+        "id": "a938834f-04da-50f6-8c98-3a9ebab9c65c",
+        "kind": "aws.security_group",
+        "name": "app-sg",
+        "properties": {
+          "ingress": [
+            {
+              "source": "10.20.0.0/16",
+              "protocol": "tcp",
+              "port": 443,
+              "description": "HTTPS inside the VPC"
+            }
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "50581401-dfd5-5db7-a3f0-7d52f2b8ace8",
+        "kind": "contains",
+        "source": "1906d0bb-776e-506a-bd13-6466ef93a779",
+        "target": "3dbe8c21-3d5b-587a-92bb-15b516000381",
+        "properties": {}
+      },
+      {
+        "id": "0a410d96-c5e1-51da-a49c-0b9e3cbfc008",
+        "kind": "contains",
+        "source": "1906d0bb-776e-506a-bd13-6466ef93a779",
+        "target": "cd336809-34f7-5663-a0d0-404394b6961e",
+        "properties": {}
+      },
+      {
+        "id": "a75e189b-1594-5a8c-aa04-b4a622a84027",
+        "kind": "contains",
+        "source": "1906d0bb-776e-506a-bd13-6466ef93a779",
+        "target": "d5dfddc4-47bb-55ee-905d-5e69d7f4c959",
+        "properties": {}
+      },
+      {
+        "id": "6eba9fff-7548-5bed-9434-c969477422c3",
+        "kind": "contains",
+        "source": "1906d0bb-776e-506a-bd13-6466ef93a779",
+        "target": "a938834f-04da-50f6-8c98-3a9ebab9c65c",
+        "properties": {}
+      },
+      {
+        "id": "cbf8cbea-39b2-5b7e-bdf9-ccfd54a18180",
+        "kind": "associates",
+        "source": "d5dfddc4-47bb-55ee-905d-5e69d7f4c959",
+        "target": "3dbe8c21-3d5b-587a-92bb-15b516000381",
+        "properties": {}
+      },
+      {
+        "id": "6dc6c079-674b-5f0d-89cc-b65ddf935de0",
+        "kind": "associates",
+        "source": "d5dfddc4-47bb-55ee-905d-5e69d7f4c959",
+        "target": "cd336809-34f7-5663-a0d0-404394b6961e",
+        "properties": {}
+      }
+    ],
+    "requirements": [],
+    "scenarios": []
+  },
+  "layout": {
+    "positions": {
+      "1906d0bb-776e-506a-bd13-6466ef93a779": {
+        "x": 60,
+        "y": 40
+      },
+      "3dbe8c21-3d5b-587a-92bb-15b516000381": {
+        "x": 60,
+        "y": 200
+      },
+      "cd336809-34f7-5663-a0d0-404394b6961e": {
+        "x": 300,
+        "y": 200
+      },
+      "d5dfddc4-47bb-55ee-905d-5e69d7f4c959": {
+        "x": 540,
+        "y": 200
+      },
+      "a938834f-04da-50f6-8c98-3a9ebab9c65c": {
+        "x": 540,
+        "y": 40
+      }
+    }
+  }
+}

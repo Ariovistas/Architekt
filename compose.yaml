@@ -1,0 +1,21 @@
+# docker compose up --build, then open http://127.0.0.1:8750/
+services:
+  architekt:
+    build: .
+    image: architekt:local
+    ports:
+      - "127.0.0.1:8750:8750"   # loopback only: Architekt has no user accounts
+    environment:
+      ARCHITEKT_ALLOWED_HOSTS: "localhost,127.0.0.1"
+      ARCHITEKT_SEED: "1"
+    volumes:
+      - architekt-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    restart: unless-stopped
+volumes:
+  architekt-data:

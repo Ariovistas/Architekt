@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "illustrative-usd-2026-12",
+  "currency": "USD",
+  "effective_at": "2026-12-01",
+  "source": "Fictional sample rates written for the Architekt demo. Not real prices from any provider.",
+  "illustrative": true,
+  "rates": [
+    {"provider": "generic", "sku": "app.medium", "unit": "hour", "rate": "0.10"},
+    {"provider": "generic", "sku": "db.medium", "unit": "hour", "rate": "0.25"},
+    {"provider": "generic", "sku": "lb.standard", "unit": "hour", "rate": "0.03"},
+    {"provider": "generic", "sku": "storage.ssd", "unit": "GB-month", "rate": "0.12"},
+    {"provider": "aws", "sku": "vm.small", "region": "us-east-1", "unit": "hour", "rate": "0.02"},
+    {"provider": "aws", "sku": "vm.small", "region": "eu-west-1", "unit": "hour", "rate": "0.025"}
+  ]
+}

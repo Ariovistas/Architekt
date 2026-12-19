@@ -1,0 +1,139 @@
+{
+  "format": "architekt.design/v1",
+  "graph": {
+    "edges": [
+      {
+        "id": "231c3fbb-a635-42ed-8df0-34da2e20ae86",
+        "kind": "contains",
+        "properties": {},
+        "source": "587e0ad3-2315-460b-a2e3-78873c7f9cfc",
+        "target": "38e6004f-da56-4a3c-bc84-2551caf616e4"
+      },
+      {
+        "id": "2b52db2e-1202-4ce6-adf0-cdb0f5297af1",
+        "kind": "contains",
+        "properties": {},
+        "source": "587e0ad3-2315-460b-a2e3-78873c7f9cfc",
+        "target": "78fb5c0d-c34a-4e20-956a-2f63cc285be8"
+      },
+      {
+        "id": "92995ca6-5669-4f97-8b34-56dc3972fe13",
+        "kind": "contains",
+        "properties": {},
+        "source": "587e0ad3-2315-460b-a2e3-78873c7f9cfc",
+        "target": "cd15d254-f36d-4714-9ac5-6887bd5c3433"
+      },
+      {
+        "id": "adbde0c4-931e-4a71-a5fa-45435188ae89",
+        "kind": "contains",
+        "properties": {},
+        "source": "587e0ad3-2315-460b-a2e3-78873c7f9cfc",
+        "target": "bb61c5be-a1b0-413a-91cd-df6d184fbcc5"
+      },
+      {
+        "id": "ff35b513-3292-4351-8f03-76fe583e9fa4",
+        "kind": "contains",
+        "properties": {},
+        "source": "587e0ad3-2315-460b-a2e3-78873c7f9cfc",
+        "target": "98a1dfdf-6d91-4bc9-b96d-133693ada0c6"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "38e6004f-da56-4a3c-bc84-2551caf616e4",
+        "kind": "gcp.firewall",
+        "name": "allow-health-checks",
+        "properties": {
+          "ingress": [
+            {
+              "description": "Health-check port only",
+              "port": 8081,
+              "protocol": "tcp",
+              "source": "10.70.0.0/16"
+            }
+          ]
+        }
+      },
+      {
+        "id": "587e0ad3-2315-460b-a2e3-78873c7f9cfc",
+        "kind": "gcp.network",
+        "name": "global-net",
+        "properties": {}
+      },
+      {
+        "id": "78fb5c0d-c34a-4e20-956a-2f63cc285be8",
+        "kind": "gcp.subnetwork",
+        "name": "svc-us-east",
+        "properties": {
+          "cidr": "10.70.1.0/24",
+          "region": "us-east1"
+        }
+      },
+      {
+        "id": "98a1dfdf-6d91-4bc9-b96d-133693ada0c6",
+        "kind": "gcp.firewall",
+        "name": "allow-internal-https",
+        "properties": {
+          "ingress": [
+            {
+              "description": "HTTPS between regions",
+              "port": 443,
+              "protocol": "tcp",
+              "source": "10.70.0.0/16"
+            }
+          ]
+        }
+      },
+      {
+        "id": "bb61c5be-a1b0-413a-91cd-df6d184fbcc5",
+        "kind": "gcp.subnetwork",
+        "name": "svc-us-central",
+        "properties": {
+          "cidr": "10.70.3.0/24",
+          "region": "us-central1"
+        }
+      },
+      {
+        "id": "cd15d254-f36d-4714-9ac5-6887bd5c3433",
+        "kind": "gcp.subnetwork",
+        "name": "svc-eu-west",
+        "properties": {
+          "cidr": "10.70.2.0/24",
+          "region": "europe-west4"
+        }
+      }
+    ],
+    "requirements": [],
+    "scenarios": [],
+    "schema_version": 1
+  },
+  "layout": {
+    "positions": {
+      "38e6004f-da56-4a3c-bc84-2551caf616e4": {
+        "x": 288,
+        "y": 168
+      },
+      "587e0ad3-2315-460b-a2e3-78873c7f9cfc": {
+        "x": 40,
+        "y": 40
+      },
+      "78fb5c0d-c34a-4e20-956a-2f63cc285be8": {
+        "x": 64,
+        "y": 80
+      },
+      "98a1dfdf-6d91-4bc9-b96d-133693ada0c6": {
+        "x": 64,
+        "y": 168
+      },
+      "bb61c5be-a1b0-413a-91cd-df6d184fbcc5": {
+        "x": 512,
+        "y": 80
+      },
+      "cd15d254-f36d-4714-9ac5-6887bd5c3433": {
+        "x": 288,
+        "y": 80
+      }
+    }
+  },
+  "title": "Google Cloud multi-region network"
+}

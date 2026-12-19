@@ -1,0 +1,128 @@
+{
+  "format": "architekt.design/v1",
+  "graph": {
+    "edges": [
+      {
+        "id": "3759a673-f5e3-4aa1-89e8-9ae030385332",
+        "kind": "attaches",
+        "properties": {},
+        "source": "00e70b6d-25ac-49fd-b846-e5d32abab89d",
+        "target": "1237ac71-d41c-4337-9689-e1fce01b17a0"
+      },
+      {
+        "id": "38ca568e-fa2e-4040-9991-bf5c5e09b7b1",
+        "kind": "attaches",
+        "properties": {},
+        "source": "00e70b6d-25ac-49fd-b846-e5d32abab89d",
+        "target": "6b523db4-e8a8-4b1f-b523-21b9440b514d"
+      },
+      {
+        "id": "7b9f7b57-3564-4884-a4a2-8a0adf2f841f",
+        "kind": "contains",
+        "properties": {},
+        "source": "949d79ce-249a-464b-a6a7-e890dd91f6ac",
+        "target": "6b523db4-e8a8-4b1f-b523-21b9440b514d"
+      },
+      {
+        "id": "7cd396e9-fa77-4110-9dc8-d7152a8859eb",
+        "kind": "owns",
+        "properties": {},
+        "source": "2f503be0-05e6-4944-af92-33f30b5b6433",
+        "target": "00e70b6d-25ac-49fd-b846-e5d32abab89d"
+      },
+      {
+        "id": "9c10f787-3759-41a1-ada1-2632967a0126",
+        "kind": "owns",
+        "properties": {},
+        "source": "2f503be0-05e6-4944-af92-33f30b5b6433",
+        "target": "949d79ce-249a-464b-a6a7-e890dd91f6ac"
+      },
+      {
+        "id": "c3df2244-d414-4456-954f-bb0ebfe74e56",
+        "kind": "contains",
+        "properties": {},
+        "source": "949d79ce-249a-464b-a6a7-e890dd91f6ac",
+        "target": "1237ac71-d41c-4337-9689-e1fce01b17a0"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "00e70b6d-25ac-49fd-b846-e5d32abab89d",
+        "kind": "azure.nsg",
+        "name": "nsg-private",
+        "properties": {
+          "ingress": [
+            {
+              "description": "HTTPS inside the VNet",
+              "port": 443,
+              "protocol": "tcp",
+              "source": "10.30.0.0/16"
+            }
+          ],
+          "region": "westeurope"
+        }
+      },
+      {
+        "id": "1237ac71-d41c-4337-9689-e1fce01b17a0",
+        "kind": "azure.subnet",
+        "name": "snet-data",
+        "properties": {
+          "cidr": "10.30.2.0/24"
+        }
+      },
+      {
+        "id": "2f503be0-05e6-4944-af92-33f30b5b6433",
+        "kind": "azure.resource_group",
+        "name": "rg-architekt-demo",
+        "properties": {
+          "region": "westeurope"
+        }
+      },
+      {
+        "id": "6b523db4-e8a8-4b1f-b523-21b9440b514d",
+        "kind": "azure.subnet",
+        "name": "snet-app",
+        "properties": {
+          "cidr": "10.30.1.0/24"
+        }
+      },
+      {
+        "id": "949d79ce-249a-464b-a6a7-e890dd91f6ac",
+        "kind": "azure.vnet",
+        "name": "vnet-core",
+        "properties": {
+          "cidr": "10.30.0.0/16",
+          "region": "westeurope"
+        }
+      }
+    ],
+    "requirements": [],
+    "scenarios": [],
+    "schema_version": 1
+  },
+  "layout": {
+    "positions": {
+      "00e70b6d-25ac-49fd-b846-e5d32abab89d": {
+        "x": 600,
+        "y": 40
+      },
+      "1237ac71-d41c-4337-9689-e1fce01b17a0": {
+        "x": 420,
+        "y": 200
+      },
+      "2f503be0-05e6-4944-af92-33f30b5b6433": {
+        "x": 60,
+        "y": 40
+      },
+      "6b523db4-e8a8-4b1f-b523-21b9440b514d": {
+        "x": 180,
+        "y": 200
+      },
+      "949d79ce-249a-464b-a6a7-e890dd91f6ac": {
+        "x": 300,
+        "y": 40
+      }
+    }
+  },
+  "title": "Azure private network"
+}

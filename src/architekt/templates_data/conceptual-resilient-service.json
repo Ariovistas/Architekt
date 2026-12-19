@@ -1,0 +1,307 @@
+{
+  "id": "conceptual-resilient-service",
+  "title": "Resilient service (concept)",
+  "description": "The redundant service with its single points of failure fixed: two load balancers, a database replica in the second zone, and internet traffic that declares its protocol and port. Concept only: not exportable as code.",
+  "provider": "generic",
+  "exportable": false,
+  "graph": {
+    "schema_version": 1,
+    "nodes": [
+      {
+        "id": "68d13a80-1344-5890-8281-9f57215f72dd",
+        "kind": "generic.internet",
+        "name": "internet",
+        "properties": {}
+      },
+      {
+        "id": "bc166c7a-b63e-5c5a-9731-84a2492753f7",
+        "kind": "generic.service_group",
+        "name": "checkout",
+        "properties": {
+          "region": "us-east-1"
+        }
+      },
+      {
+        "id": "3417e51f-6771-5c7b-89a7-38d747aeb13e",
+        "kind": "generic.load_balancer",
+        "name": "edge-lb-a",
+        "properties": {
+          "zone": "us-east-1a"
+        }
+      },
+      {
+        "id": "bcde3ccb-e662-5b44-8be7-3a1abf44fa38",
+        "kind": "generic.load_balancer",
+        "name": "edge-lb-b",
+        "properties": {
+          "zone": "us-east-1b"
+        }
+      },
+      {
+        "id": "313cb5c0-2fd4-5591-baab-1543b7d9258d",
+        "kind": "generic.service",
+        "name": "app-1",
+        "properties": {
+          "zone": "us-east-1a",
+          "capacity_units": 50
+        }
+      },
+      {
+        "id": "ad297f04-003e-577f-8a5c-774a68d22503",
+        "kind": "generic.service",
+        "name": "app-2",
+        "properties": {
+          "zone": "us-east-1b",
+          "capacity_units": 50
+        }
+      },
+      {
+        "id": "5e2ceb4c-9601-59b0-b4b5-9a112dee1ee8",
+        "kind": "generic.service",
+        "name": "app-3",
+        "properties": {
+          "zone": "us-east-1c",
+          "capacity_units": 50
+        }
+      },
+      {
+        "id": "980f2602-ff73-5e77-a175-d8b3cc7b5b88",
+        "kind": "generic.database",
+        "name": "orders-db-a",
+        "properties": {
+          "zone": "us-east-1a"
+        }
+      },
+      {
+        "id": "41b8d99d-33d4-5315-a0ae-65a77d181366",
+        "kind": "generic.database",
+        "name": "orders-db-b",
+        "properties": {
+          "zone": "us-east-1b"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "324f8dfb-a25f-54c5-a4e9-303fc86a2b90",
+        "kind": "traffic",
+        "source": "68d13a80-1344-5890-8281-9f57215f72dd",
+        "target": "3417e51f-6771-5c7b-89a7-38d747aeb13e",
+        "properties": {
+          "protocol": "tcp",
+          "port": 443
+        }
+      },
+      {
+        "id": "3cae0483-520a-5cc8-b192-08c358a3481f",
+        "kind": "traffic",
+        "source": "68d13a80-1344-5890-8281-9f57215f72dd",
+        "target": "bcde3ccb-e662-5b44-8be7-3a1abf44fa38",
+        "properties": {
+          "protocol": "tcp",
+          "port": 443
+        }
+      },
+      {
+        "id": "fc4ff0f6-764b-5984-8cd0-37ddeb598331",
+        "kind": "traffic",
+        "source": "3417e51f-6771-5c7b-89a7-38d747aeb13e",
+        "target": "313cb5c0-2fd4-5591-baab-1543b7d9258d",
+        "properties": {}
+      },
+      {
+        "id": "8ba6b6b7-3166-53b1-85d4-0e8b27575137",
+        "kind": "traffic",
+        "source": "3417e51f-6771-5c7b-89a7-38d747aeb13e",
+        "target": "ad297f04-003e-577f-8a5c-774a68d22503",
+        "properties": {}
+      },
+      {
+        "id": "54f80573-87cb-5c78-9e30-62a0216f359b",
+        "kind": "traffic",
+        "source": "3417e51f-6771-5c7b-89a7-38d747aeb13e",
+        "target": "5e2ceb4c-9601-59b0-b4b5-9a112dee1ee8",
+        "properties": {}
+      },
+      {
+        "id": "fe1c1b37-c7e6-5c85-95f8-12f40b583d77",
+        "kind": "traffic",
+        "source": "bcde3ccb-e662-5b44-8be7-3a1abf44fa38",
+        "target": "313cb5c0-2fd4-5591-baab-1543b7d9258d",
+        "properties": {}
+      },
+      {
+        "id": "c7b824df-bd2f-568a-b2f0-047d0f7e1285",
+        "kind": "traffic",
+        "source": "bcde3ccb-e662-5b44-8be7-3a1abf44fa38",
+        "target": "ad297f04-003e-577f-8a5c-774a68d22503",
+        "properties": {}
+      },
+      {
+        "id": "af672431-8dab-5a32-b139-c8cd0624894e",
+        "kind": "traffic",
+        "source": "bcde3ccb-e662-5b44-8be7-3a1abf44fa38",
+        "target": "5e2ceb4c-9601-59b0-b4b5-9a112dee1ee8",
+        "properties": {}
+      },
+      {
+        "id": "b4741a8e-44e7-52a7-9f0d-e8237a3a81ac",
+        "kind": "traffic",
+        "source": "313cb5c0-2fd4-5591-baab-1543b7d9258d",
+        "target": "980f2602-ff73-5e77-a175-d8b3cc7b5b88",
+        "properties": {}
+      },
+      {
+        "id": "859e604d-b7cf-57fc-890d-a2c77812bc2d",
+        "kind": "traffic",
+        "source": "ad297f04-003e-577f-8a5c-774a68d22503",
+        "target": "980f2602-ff73-5e77-a175-d8b3cc7b5b88",
+        "properties": {}
+      },
+      {
+        "id": "457ff267-1383-57b8-9106-f2ddaf7ea0b1",
+        "kind": "traffic",
+        "source": "5e2ceb4c-9601-59b0-b4b5-9a112dee1ee8",
+        "target": "980f2602-ff73-5e77-a175-d8b3cc7b5b88",
+        "properties": {}
+      },
+      {
+        "id": "dea506a4-df0d-5eb9-8fb9-0f1d1913bdd2",
+        "kind": "traffic",
+        "source": "313cb5c0-2fd4-5591-baab-1543b7d9258d",
+        "target": "41b8d99d-33d4-5315-a0ae-65a77d181366",
+        "properties": {}
+      },
+      {
+        "id": "2d5c2d23-d9d7-5fcb-8995-09ea36ebdb81",
+        "kind": "traffic",
+        "source": "ad297f04-003e-577f-8a5c-774a68d22503",
+        "target": "41b8d99d-33d4-5315-a0ae-65a77d181366",
+        "properties": {}
+      },
+      {
+        "id": "d81b1755-3f1e-5351-a32f-b46079db4f7a",
+        "kind": "traffic",
+        "source": "5e2ceb4c-9601-59b0-b4b5-9a112dee1ee8",
+        "target": "41b8d99d-33d4-5315-a0ae-65a77d181366",
+        "properties": {}
+      }
+    ],
+    "requirements": [
+      {
+        "id": "55452c42-07b3-5abf-be69-b10e20bd829e",
+        "node": "bc166c7a-b63e-5c5a-9731-84a2492753f7",
+        "members": [
+          "3417e51f-6771-5c7b-89a7-38d747aeb13e",
+          "bcde3ccb-e662-5b44-8be7-3a1abf44fa38"
+        ],
+        "k": 1
+      },
+      {
+        "id": "6f80f457-f4a9-569e-9f4a-ece815f955a1",
+        "node": "bc166c7a-b63e-5c5a-9731-84a2492753f7",
+        "members": [
+          "313cb5c0-2fd4-5591-baab-1543b7d9258d",
+          "ad297f04-003e-577f-8a5c-774a68d22503",
+          "5e2ceb4c-9601-59b0-b4b5-9a112dee1ee8"
+        ],
+        "k": 2,
+        "capacity_needed": 80,
+        "routing": "load_balanced"
+      },
+      {
+        "id": "63cf2377-eff2-59aa-a298-4ab38d6d383d",
+        "node": "313cb5c0-2fd4-5591-baab-1543b7d9258d",
+        "members": [
+          "980f2602-ff73-5e77-a175-d8b3cc7b5b88",
+          "41b8d99d-33d4-5315-a0ae-65a77d181366"
+        ],
+        "k": 1
+      },
+      {
+        "id": "4273fcc2-aeb0-5cb4-81a0-f2afd789557a",
+        "node": "ad297f04-003e-577f-8a5c-774a68d22503",
+        "members": [
+          "980f2602-ff73-5e77-a175-d8b3cc7b5b88",
+          "41b8d99d-33d4-5315-a0ae-65a77d181366"
+        ],
+        "k": 1
+      },
+      {
+        "id": "5a318cd0-8efe-56c2-9016-49c239bb0c64",
+        "node": "5e2ceb4c-9601-59b0-b4b5-9a112dee1ee8",
+        "members": [
+          "980f2602-ff73-5e77-a175-d8b3cc7b5b88",
+          "41b8d99d-33d4-5315-a0ae-65a77d181366"
+        ],
+        "k": 1
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "84295f15-f0f8-5865-91f9-13bee5ee4fbd",
+        "name": "Lose zone us-east-1a",
+        "removed_domains": [
+          "us-east-1a"
+        ],
+        "removed_nodes": []
+      },
+      {
+        "id": "f3ab73bc-9332-5d37-acde-0731dccfecc0",
+        "name": "Lose zone us-east-1b",
+        "removed_domains": [
+          "us-east-1b"
+        ],
+        "removed_nodes": []
+      },
+      {
+        "id": "1f5c834e-cf64-5caf-8f1f-b451cf78c996",
+        "name": "Lose the primary database",
+        "removed_domains": [],
+        "removed_nodes": [
+          "980f2602-ff73-5e77-a175-d8b3cc7b5b88"
+        ]
+      }
+    ]
+  },
+  "layout": {
+    "positions": {
+      "68d13a80-1344-5890-8281-9f57215f72dd": {
+        "x": 380,
+        "y": 0
+      },
+      "bc166c7a-b63e-5c5a-9731-84a2492753f7": {
+        "x": 380,
+        "y": 100
+      },
+      "3417e51f-6771-5c7b-89a7-38d747aeb13e": {
+        "x": 240,
+        "y": 200
+      },
+      "bcde3ccb-e662-5b44-8be7-3a1abf44fa38": {
+        "x": 520,
+        "y": 200
+      },
+      "313cb5c0-2fd4-5591-baab-1543b7d9258d": {
+        "x": 100,
+        "y": 320
+      },
+      "ad297f04-003e-577f-8a5c-774a68d22503": {
+        "x": 380,
+        "y": 320
+      },
+      "5e2ceb4c-9601-59b0-b4b5-9a112dee1ee8": {
+        "x": 660,
+        "y": 320
+      },
+      "980f2602-ff73-5e77-a175-d8b3cc7b5b88": {
+        "x": 240,
+        "y": 440
+      },
+      "41b8d99d-33d4-5315-a0ae-65a77d181366": {
+        "x": 520,
+        "y": 440
+      }
+    }
+  }
+}

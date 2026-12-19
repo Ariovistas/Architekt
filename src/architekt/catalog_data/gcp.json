@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "provider": "gcp",
+  "catalog_version": "2026.12.1",
+  "source_note": "Small pinned subset for the beta. VPC networks are global and subnetworks regional; zone lists are illustrative.",
+  "regions": {
+    "us-central1": [
+      "us-central1-a",
+      "us-central1-b",
+      "us-central1-c"
+    ],
+    "europe-west1": [
+      "europe-west1-b",
+      "europe-west1-c",
+      "europe-west1-d"
+    ],
+    "asia-south1": [
+      "asia-south1-a",
+      "asia-south1-b",
+      "asia-south1-c"
+    ],
+    "us-east1": [
+      "us-east1-b",
+      "us-east1-c",
+      "us-east1-d"
+    ],
+    "europe-west4": [
+      "europe-west4-a",
+      "europe-west4-b",
+      "europe-west4-c"
+    ]
+  },
+  "kinds": {
+    "gcp.network": {
+      "label": "VPC network",
+      "role": "network",
+      "scope": "global",
+      "address": "container",
+      "export": "google_compute_network",
+      "properties": {},
+      "parents": [],
+      "description": "Global custom-mode VPC network. Has no address space of its own.",
+      "reference": "https://cloud.google.com/vpc/docs/vpc"
+    },
+    "gcp.subnetwork": {
+      "label": "Subnetwork",
+      "role": "subnet",
+      "scope": "regional",
+      "address": "range",
+      "export": "google_compute_subnetwork",
+      "properties": {
+        "region": {
+          "type": "region",
+          "required": true
+        },
+        "cidr": {
+          "type": "cidr",
+          "required": true
+        }
+      },
+      "parents": [
+        "gcp.network"
+      ],
+      "parent_required": true,
+      "prefix_limits": [
+        8,
+        29
+      ],
+      "reserved_addresses": 4,
+      "description": "Regional subnetwork. Google Cloud reserves 4 addresses per primary range.",
+      "reference": "https://cloud.google.com/vpc/docs/subnets"
+    },
+    "gcp.firewall": {
+      "label": "Firewall rule set",
+      "role": "policy",
+      "scope": "global",
+      "export": "google_compute_firewall",
+      "properties": {
+        "ingress": {
+          "type": "ingress_rules",
+          "required": false
+        }
+      },
+      "parents": [
+        "gcp.network"
+      ],
+      "parent_required": true,
+      "attaches_to": [
+        "gcp.vm"
+      ],
+      "description": "Bounded ingress firewall template on one network.",
+      "reference": "https://cloud.google.com/firewall/docs/firewalls"
+    },
+    "gcp.vm": {
+      "label": "Compute instance (concept)",
+      "role": "workload",
+      "scope": "zonal",
+      "export": null,
+      "properties": {
+        "zone": {
+          "type": "zone",
+          "required": false
+        },
+        "capacity_units": {
+          "type": "number",
+          "required": false
+        }
+      },
+      "parents": [
+        "gcp.subnetwork"
+      ],
+      "description": "Compute Engine VM as a concept: zone must match its subnetwork's region. Never exported."
+    }
+  }
+}

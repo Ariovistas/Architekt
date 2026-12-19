@@ -1,0 +1,131 @@
+{
+  "id": "azure-private-network",
+  "title": "Azure private network",
+  "description": "A resource group, a virtual network with app and data subnets, and an NSG attached to both.",
+  "provider": "azure",
+  "exportable": true,
+  "graph": {
+    "schema_version": 1,
+    "nodes": [
+      {
+        "id": "16932e3a-10c4-58b0-9e1c-9cc6dd7a6122",
+        "kind": "azure.resource_group",
+        "name": "rg-architekt-demo",
+        "properties": {
+          "region": "westeurope"
+        }
+      },
+      {
+        "id": "a396ff81-7c87-5d51-a419-d3c56576679a",
+        "kind": "azure.vnet",
+        "name": "vnet-core",
+        "properties": {
+          "region": "westeurope",
+          "cidr": "10.30.0.0/16"
+        }
+      },
+      {
+        "id": "31e2d112-7827-55a3-8652-bc1d0670e2d0",
+        "kind": "azure.subnet",
+        "name": "snet-app",
+        "properties": {
+          "cidr": "10.30.1.0/24"
+        }
+      },
+      {
+        "id": "619d0a16-5db4-5c5f-bb90-7ffdd5608ceb",
+        "kind": "azure.subnet",
+        "name": "snet-data",
+        "properties": {
+          "cidr": "10.30.2.0/24"
+        }
+      },
+      {
+        "id": "041f2f80-7752-586d-8910-b745caaad358",
+        "kind": "azure.nsg",
+        "name": "nsg-private",
+        "properties": {
+          "region": "westeurope",
+          "ingress": [
+            {
+              "source": "10.30.0.0/16",
+              "protocol": "tcp",
+              "port": 443,
+              "description": "HTTPS inside the VNet"
+            }
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "6996ba24-7aeb-539d-9aab-d312de8f657a",
+        "kind": "owns",
+        "source": "16932e3a-10c4-58b0-9e1c-9cc6dd7a6122",
+        "target": "a396ff81-7c87-5d51-a419-d3c56576679a",
+        "properties": {}
+      },
+      {
+        "id": "cc5b7d0a-20d9-516e-b513-c0f8e741700d",
+        "kind": "owns",
+        "source": "16932e3a-10c4-58b0-9e1c-9cc6dd7a6122",
+        "target": "041f2f80-7752-586d-8910-b745caaad358",
+        "properties": {}
+      },
+      {
+        "id": "b6bbb040-26e6-5d9f-a0d9-22eb28e4f579",
+        "kind": "contains",
+        "source": "a396ff81-7c87-5d51-a419-d3c56576679a",
+        "target": "31e2d112-7827-55a3-8652-bc1d0670e2d0",
+        "properties": {}
+      },
+      {
+        "id": "92c61499-5619-5128-9deb-8cea9002681e",
+        "kind": "contains",
+        "source": "a396ff81-7c87-5d51-a419-d3c56576679a",
+        "target": "619d0a16-5db4-5c5f-bb90-7ffdd5608ceb",
+        "properties": {}
+      },
+      {
+        "id": "7cfb5536-5335-5220-9fc9-167e097f1d1a",
+        "kind": "attaches",
+        "source": "041f2f80-7752-586d-8910-b745caaad358",
+        "target": "31e2d112-7827-55a3-8652-bc1d0670e2d0",
+        "properties": {}
+      },
+      {
+        "id": "6a26f2dd-c743-57ff-88fa-4fae3fd55193",
+        "kind": "attaches",
+        "source": "041f2f80-7752-586d-8910-b745caaad358",
+        "target": "619d0a16-5db4-5c5f-bb90-7ffdd5608ceb",
+        "properties": {}
+      }
+    ],
+    "requirements": [],
+    "scenarios": []
+  },
+  "layout": {
+    "positions": {
+      "16932e3a-10c4-58b0-9e1c-9cc6dd7a6122": {
+        "x": 60,
+        "y": 40
+      },
+      "a396ff81-7c87-5d51-a419-d3c56576679a": {
+        "x": 300,
+        "y": 40
+      },
+      "31e2d112-7827-55a3-8652-bc1d0670e2d0": {
+        "x": 180,
+        "y": 200
+      },
+      "619d0a16-5db4-5c5f-bb90-7ffdd5608ceb": {
+        "x": 420,
+        "y": 200
+      },
+      "041f2f80-7752-586d-8910-b745caaad358": {
+        "x": 600,
+        "y": 40
+      }
+    }
+  }
+}

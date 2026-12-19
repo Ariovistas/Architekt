@@ -1,0 +1,305 @@
+{
+  "format": "architekt.design/v1",
+  "graph": {
+    "edges": [
+      {
+        "id": "4a43ed97-c3c8-4937-a710-be963b993c7c",
+        "kind": "contains",
+        "properties": {},
+        "source": "92fbca66-d5dd-4685-a173-ef00857f2fc9",
+        "target": "af3c9ac6-d430-4278-884e-a06732b4e6af"
+      },
+      {
+        "id": "7c97d854-a997-43cd-9529-2dd604b12cd2",
+        "kind": "contains",
+        "properties": {},
+        "source": "92fbca66-d5dd-4685-a173-ef00857f2fc9",
+        "target": "1ef30a0c-60cf-4d9d-975a-eb718feb54cf"
+      },
+      {
+        "id": "83ee2f41-ea60-4eea-8db5-4340dd06f2e3",
+        "kind": "associates",
+        "properties": {},
+        "source": "1ef30a0c-60cf-4d9d-975a-eb718feb54cf",
+        "target": "f64c591e-a21a-429b-9b9d-90df8ff590c1"
+      },
+      {
+        "id": "9c0bc4b3-755f-430a-8b99-312bdb10d512",
+        "kind": "contains",
+        "properties": {},
+        "source": "92fbca66-d5dd-4685-a173-ef00857f2fc9",
+        "target": "f64c591e-a21a-429b-9b9d-90df8ff590c1"
+      },
+      {
+        "id": "9fb394e2-5932-4a0d-8b1b-56ea21fc1be5",
+        "kind": "contains",
+        "properties": {},
+        "source": "92fbca66-d5dd-4685-a173-ef00857f2fc9",
+        "target": "98f9a8dc-8b62-426f-a5bc-b8ab198d2bc8"
+      },
+      {
+        "id": "a0626092-b86a-45dc-b5ec-64b889a97cc8",
+        "kind": "associates",
+        "properties": {},
+        "source": "78865123-045d-4634-bbf6-c950a0f857f4",
+        "target": "720d554e-48e7-476e-93c4-51e6f5f65a2c"
+      },
+      {
+        "id": "b03fe6e6-2624-4f95-955c-517fa8184cac",
+        "kind": "contains",
+        "properties": {},
+        "source": "92fbca66-d5dd-4685-a173-ef00857f2fc9",
+        "target": "78865123-045d-4634-bbf6-c950a0f857f4"
+      },
+      {
+        "id": "b6f6b75b-0288-4add-a05d-9f88eed85f9a",
+        "kind": "associates",
+        "properties": {},
+        "source": "78865123-045d-4634-bbf6-c950a0f857f4",
+        "target": "87f96366-d50d-4b91-a8cc-194ca1451f6a"
+      },
+      {
+        "id": "ba1a34a1-273b-4b22-8570-e6ff68e89e49",
+        "kind": "associates",
+        "properties": {},
+        "source": "78865123-045d-4634-bbf6-c950a0f857f4",
+        "target": "af3c9ac6-d430-4278-884e-a06732b4e6af"
+      },
+      {
+        "id": "baf94ec4-21bb-4ae6-b232-fabd055c9db5",
+        "kind": "contains",
+        "properties": {},
+        "source": "92fbca66-d5dd-4685-a173-ef00857f2fc9",
+        "target": "5639bd2c-cb17-4537-a032-71ae9f1cf35a"
+      },
+      {
+        "id": "cc04114c-d994-473d-b940-c898f31516f6",
+        "kind": "contains",
+        "properties": {},
+        "source": "92fbca66-d5dd-4685-a173-ef00857f2fc9",
+        "target": "87f96366-d50d-4b91-a8cc-194ca1451f6a"
+      },
+      {
+        "id": "cc72d265-32ed-46e0-ac60-da20c3ee4a62",
+        "kind": "contains",
+        "properties": {},
+        "source": "92fbca66-d5dd-4685-a173-ef00857f2fc9",
+        "target": "7e3b77c9-514a-4079-a072-613c6aea923d"
+      },
+      {
+        "id": "d2fd7207-5400-4339-96f7-cabac9ca552d",
+        "kind": "contains",
+        "properties": {},
+        "source": "92fbca66-d5dd-4685-a173-ef00857f2fc9",
+        "target": "720d554e-48e7-476e-93c4-51e6f5f65a2c"
+      },
+      {
+        "id": "d3bdc384-b936-4a7e-8d4b-e1d05e380cc3",
+        "kind": "contains",
+        "properties": {},
+        "source": "92fbca66-d5dd-4685-a173-ef00857f2fc9",
+        "target": "a2c1173b-2d11-48e2-80c1-b7ea0abdc587"
+      },
+      {
+        "id": "e15d96a8-8ea4-4d45-a9e7-d70cd62159a6",
+        "kind": "associates",
+        "properties": {},
+        "source": "78865123-045d-4634-bbf6-c950a0f857f4",
+        "target": "a2c1173b-2d11-48e2-80c1-b7ea0abdc587"
+      },
+      {
+        "id": "e81b2121-e931-48dc-8b2c-330882f38d6f",
+        "kind": "contains",
+        "properties": {},
+        "source": "92fbca66-d5dd-4685-a173-ef00857f2fc9",
+        "target": "1ae67aa3-7efa-4a92-8de0-d6f678005b83"
+      },
+      {
+        "id": "f9c8f0b7-0b99-4643-99a6-c5c4ba131d93",
+        "kind": "associates",
+        "properties": {},
+        "source": "1ef30a0c-60cf-4d9d-975a-eb718feb54cf",
+        "target": "5639bd2c-cb17-4537-a032-71ae9f1cf35a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "1ae67aa3-7efa-4a92-8de0-d6f678005b83",
+        "kind": "aws.security_group",
+        "name": "data-sg",
+        "properties": {
+          "ingress": [
+            {
+              "description": "PostgreSQL from the app tier",
+              "port": 5432,
+              "protocol": "tcp",
+              "source": "10.50.10.0/23"
+            }
+          ]
+        }
+      },
+      {
+        "id": "1ef30a0c-60cf-4d9d-975a-eb718feb54cf",
+        "kind": "aws.route_table",
+        "name": "public-rt",
+        "properties": {}
+      },
+      {
+        "id": "5639bd2c-cb17-4537-a032-71ae9f1cf35a",
+        "kind": "aws.subnet",
+        "name": "web-b",
+        "properties": {
+          "cidr": "10.50.1.0/24",
+          "zone": "eu-west-1b"
+        }
+      },
+      {
+        "id": "720d554e-48e7-476e-93c4-51e6f5f65a2c",
+        "kind": "aws.subnet",
+        "name": "app-b",
+        "properties": {
+          "cidr": "10.50.11.0/24",
+          "zone": "eu-west-1b"
+        }
+      },
+      {
+        "id": "78865123-045d-4634-bbf6-c950a0f857f4",
+        "kind": "aws.route_table",
+        "name": "private-rt",
+        "properties": {}
+      },
+      {
+        "id": "7e3b77c9-514a-4079-a072-613c6aea923d",
+        "kind": "aws.security_group",
+        "name": "app-sg",
+        "properties": {
+          "ingress": [
+            {
+              "description": "App port from the web tier",
+              "port": 8080,
+              "protocol": "tcp",
+              "source": "10.50.0.0/23"
+            }
+          ]
+        }
+      },
+      {
+        "id": "87f96366-d50d-4b91-a8cc-194ca1451f6a",
+        "kind": "aws.subnet",
+        "name": "app-a",
+        "properties": {
+          "cidr": "10.50.10.0/24",
+          "zone": "eu-west-1a"
+        }
+      },
+      {
+        "id": "92fbca66-d5dd-4685-a173-ef00857f2fc9",
+        "kind": "aws.vpc",
+        "name": "shop-vpc",
+        "properties": {
+          "cidr": "10.50.0.0/16",
+          "min_zones": 2,
+          "region": "eu-west-1"
+        }
+      },
+      {
+        "id": "98f9a8dc-8b62-426f-a5bc-b8ab198d2bc8",
+        "kind": "aws.security_group",
+        "name": "web-sg",
+        "properties": {
+          "ingress": [
+            {
+              "description": "HTTPS from the load balancer range",
+              "port": 443,
+              "protocol": "tcp",
+              "source": "10.50.0.0/16"
+            }
+          ]
+        }
+      },
+      {
+        "id": "a2c1173b-2d11-48e2-80c1-b7ea0abdc587",
+        "kind": "aws.subnet",
+        "name": "data-a",
+        "properties": {
+          "cidr": "10.50.20.0/24",
+          "zone": "eu-west-1a"
+        }
+      },
+      {
+        "id": "af3c9ac6-d430-4278-884e-a06732b4e6af",
+        "kind": "aws.subnet",
+        "name": "data-b",
+        "properties": {
+          "cidr": "10.50.21.0/24",
+          "zone": "eu-west-1b"
+        }
+      },
+      {
+        "id": "f64c591e-a21a-429b-9b9d-90df8ff590c1",
+        "kind": "aws.subnet",
+        "name": "web-a",
+        "properties": {
+          "cidr": "10.50.0.0/24",
+          "zone": "eu-west-1a"
+        }
+      }
+    ],
+    "requirements": [],
+    "scenarios": [],
+    "schema_version": 1
+  },
+  "layout": {
+    "positions": {
+      "1ae67aa3-7efa-4a92-8de0-d6f678005b83": {
+        "x": 736,
+        "y": 256
+      },
+      "1ef30a0c-60cf-4d9d-975a-eb718feb54cf": {
+        "x": 512,
+        "y": 80
+      },
+      "5639bd2c-cb17-4537-a032-71ae9f1cf35a": {
+        "x": 288,
+        "y": 80
+      },
+      "720d554e-48e7-476e-93c4-51e6f5f65a2c": {
+        "x": 288,
+        "y": 168
+      },
+      "78865123-045d-4634-bbf6-c950a0f857f4": {
+        "x": 512,
+        "y": 168
+      },
+      "7e3b77c9-514a-4079-a072-613c6aea923d": {
+        "x": 736,
+        "y": 168
+      },
+      "87f96366-d50d-4b91-a8cc-194ca1451f6a": {
+        "x": 64,
+        "y": 168
+      },
+      "92fbca66-d5dd-4685-a173-ef00857f2fc9": {
+        "x": 40,
+        "y": 40
+      },
+      "98f9a8dc-8b62-426f-a5bc-b8ab198d2bc8": {
+        "x": 736,
+        "y": 80
+      },
+      "a2c1173b-2d11-48e2-80c1-b7ea0abdc587": {
+        "x": 64,
+        "y": 256
+      },
+      "af3c9ac6-d430-4278-884e-a06732b4e6af": {
+        "x": 288,
+        "y": 256
+      },
+      "f64c591e-a21a-429b-9b9d-90df8ff590c1": {
+        "x": 64,
+        "y": 80
+      }
+    }
+  },
+  "title": "AWS three-tier network"
+}
